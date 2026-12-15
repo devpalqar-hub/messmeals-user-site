@@ -1,53 +1,35 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { getMessBySlug } from "../../../../services/messApi";
-import type { MessDetails } from "../../../../types/mess";
-import { MOCK_MESS } from "./mockMess";
-import MessLandingClient from "./MessLandingClient";
+import { ThemeChooser } from "./ThemePreview";
+import { PREVIEW_SLUG, DEFAULT_THEME } from "./themes";
+import { landingMetadata, renderLanding } from "./landing";
 
-type Params = { params: Promise<{ slug: string }> };
+type PageProps = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+};
 
-async function fetchMess(slug: string): Promise<MessDetails | null> {
-  // "/mess-menu-and-meal-plans/preview" renders the bundled mock payload without hitting the API.
-  if (slug === "preview") return MOCK_MESS;
-  try {
-    const mess: MessDetails = await getMessBySlug(slug);
-    return mess ?? null;
-  } catch {
-    return null;
-  }
+export async function generateMetadata({
+  params,
+}: Pick<PageProps, "params">): Promise<Metadata> {
+  const { slug } = await params;
+  return landingMetadata(slug, false);
 }
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+/**
+ * /mess-menu-and-meal-plans/<slug>                       → default (warm) theme
+ * /mess-menu-and-meal-plans/<slug>/custom-theme/<theme>  → any other theme
+ * /mess-menu-and-meal-plans/preview[?mess=<slug>]        → theme chooser
+ */
+export default async function MessLandingPage({
+  params,
+  searchParams,
+}: PageProps) {
   const { slug } = await params;
-  const mess = await fetchMess(slug);
 
-  if (!mess) {
-    return { title: "Mess Not Found | MessMeals", robots: { index: false } };
+  if (slug === PREVIEW_SLUG) {
+    const { mess } = await searchParams;
+    return <ThemeChooser mess={typeof mess === "string" ? mess : undefined} />;
   }
 
-  const title = `${mess.messName} – Subscribe to Daily Meals | MessMeals`;
-  const description = `Fresh homely food from ${mess.messName} in ${
-    mess.address?.location || "your area"
-  }. See this week's menu, plans & pricing — subscribe on MessMeals.`;
-
-  return {
-    title,
-    description,
-    alternates: { canonical: `/mess-menu-and-meal-plans/${mess.slug}` },
-    openGraph: {
-      title,
-      description,
-      images: mess.coverImage ? [mess.coverImage] : undefined,
-      url: `/mess-menu-and-meal-plans/${mess.slug}`,
-    },
-  };
-}
-
-export default async function MessLandingPage({ params }: Params) {
-  const { slug } = await params;
-  const mess = await fetchMess(slug);
-  if (!mess) notFound();
-
-  return <MessLandingClient mess={mess} />;
+  return renderLanding(slug, DEFAULT_THEME);
 }
