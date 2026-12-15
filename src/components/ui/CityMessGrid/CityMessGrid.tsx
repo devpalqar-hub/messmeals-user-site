@@ -89,7 +89,7 @@ function MessCard({
               {mess.startingPlanPrice != null ? (
                 <>
                   ₹{mess.startingPlanPrice}
-                  <span>/month</span>
+                  <span>/{mess.startingPlanType}</span>
                 </>
               ) : (
                 <span className={styles["mess-card-price-na"]}>
