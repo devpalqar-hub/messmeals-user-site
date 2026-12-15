@@ -50,6 +50,7 @@ import type {
 import { FOOD, type FoodImage } from "../../foodImages";
 import MealIcon, { pickMealKind } from "../../MealIcon";
 import styles from "./modern.module.css";
+import HeaderBrand from "../../HeaderBrand";
 import PlanTabs from "../../PlanTabs";
 import PlanScroller from "../../PlanScroller";
 
@@ -326,9 +327,12 @@ function Preloader({ mess }: { mess: MessDetails }) {
 function Masthead({ mess }: { mess: MessDetails }) {
   return (
     <div className={styles.masthead}>
-      <Link href="/" className={styles.mastBrand}>
-        MessMeals
-      </Link>
+      <HeaderBrand
+        mess={mess}
+        className={styles.mastBrand}
+        logoClassName={styles.mastBrandLogo}
+        textClassName={styles.mastBrandText}
+      />
       <a
         href={waLink(mess.phone, mess.messName)}
         target="_blank"

@@ -43,6 +43,7 @@ import type {
 import { FOOD, type FoodImage } from "../../foodImages";
 import MealIcon, { pickMealKind } from "../../MealIcon";
 import styles from "./standard.module.css";
+import HeaderBrand from "../../HeaderBrand";
 import PlanTabs from "../../PlanTabs";
 import PlanScroller from "../../PlanScroller";
 
@@ -258,9 +259,12 @@ function Nav({ mess, hasPlan }: { mess: MessDetails; hasPlan: boolean }) {
   return (
     <nav className={styles.nav} aria-label="Page">
       <div className={styles.navInner}>
-        <Link href="/" className={styles.brand}>
-          MessMeals
-        </Link>
+        <HeaderBrand
+          mess={mess}
+          className={styles.brand}
+          logoClassName={styles.brandLogo}
+          textClassName={styles.brandText}
+        />
         <div className={styles.navLinks}>
           <a href="#about">About</a>
           {hasPlan && <a href="#menu">Menu</a>}

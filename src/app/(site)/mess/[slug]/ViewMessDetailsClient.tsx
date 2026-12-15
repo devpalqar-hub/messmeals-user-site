@@ -6,9 +6,10 @@ import { getMessBySlug } from "../../../../services/messApi";
 import type { MessDetails, NewMessPlan } from "../../../../types/mess";
 // Star intentionally omitted — new API does not return ratings
 import {
-  Tag, Images, MessageCircle, X, ChevronLeft, ChevronRight, CalendarDays, Sun, Moon, ExternalLink, Palette,
+  Tag, Images, MessageCircle, X, ChevronLeft, ChevronRight, CalendarDays, Sun, Moon,
+  // ExternalLink, Palette,
 } from "lucide-react";
-import Link from "next/link";
+// import Link from "next/link";
 import { Phone, MapPin, Mail, Utensils, Coffee, Salad, Drumstick, Leaf, BadgeCheck } from "../../../../components/ui/SvgIcon/SvgIcon";
 // import { useAuth } from "../../../../context/AuthContext";
 import FloatingContact from "../../../../components/ui/FloatingContact/FloatingContact";
@@ -340,7 +341,7 @@ export default function ViewMessDetailsClient({
                   </div>
                 )}
 
-                <Link
+                {/* <Link
                   href={`/mess-menu-and-meal-plans/${mess.slug}`}
                   className={styles["landing-link"]}
                   aria-label={`Open landing page for ${mess.messName}`}
@@ -356,7 +357,7 @@ export default function ViewMessDetailsClient({
                   title="Choose landing page theme"
                 >
                   <Palette size={18} />
-                </Link>
+                </Link> */}
               </div>
             </div>
 

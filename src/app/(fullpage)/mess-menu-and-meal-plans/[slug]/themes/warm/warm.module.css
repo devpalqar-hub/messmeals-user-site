@@ -193,9 +193,11 @@
 }
 
 .btnSmall {
+  flex-shrink: 0;
   padding: 9px 18px;
   font-size: 0.92rem;
   box-shadow: 0 3px 0 var(--ink);
+  white-space: nowrap;
 }
 
 .textLink {
@@ -241,6 +243,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   color: var(--ink);
   font-family: var(--f-heading);
   font-size: 1.2rem;
@@ -248,14 +251,24 @@
   text-decoration: none;
 }
 
-.brandHeart {
-  width: 18px;
-  height: 18px;
-  color: var(--red);
+.brandLogo {
+  display: block;
+  width: auto;
+  height: 36px;
+  max-width: 150px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.brandText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .navLinks {
   display: flex;
+  flex-shrink: 0;
   gap: 24px;
 }
 
