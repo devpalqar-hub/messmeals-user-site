@@ -223,6 +223,9 @@
 }
 
 .mastBrand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
   color: var(--forest);
   font-family: var(--serif);
   font-size: 1.35rem;
@@ -231,8 +234,24 @@
   text-decoration: none;
 }
 
+.mastBrandLogo {
+  display: block;
+  width: auto;
+  height: 40px;
+  max-width: 160px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.mastBrandText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .mastNav {
   display: flex;
+  flex-shrink: 0;
   gap: 30px;
 }
 
@@ -251,6 +270,7 @@
 }
 
 .mastCta {
+  flex-shrink: 0;
   padding: 9px 18px;
   border: 1px solid var(--forest);
   border-radius: 2px;
@@ -260,6 +280,7 @@
   letter-spacing: 0.12em;
   text-decoration: none;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: background 0.25s ease, color 0.25s ease;
 }
 

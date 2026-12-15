@@ -19,6 +19,7 @@ import type {
 } from "../../../../../../types/mess";
 import { FOOD, type FoodImage } from "../../foodImages";
 import styles from "./classic.module.css";
+import HeaderBrand from "../../HeaderBrand";
 import PlanTabs from "../../PlanTabs";
 import PlanScroller from "../../PlanScroller";
 
@@ -230,9 +231,12 @@ function Masthead({ mess, hasPlan }: { mess: MessDetails; hasPlan: boolean }) {
   return (
     <header className={styles.masthead}>
       <div className={styles.mastInner}>
-        <Link href="/" className={styles.mastBrand}>
-          MessMeals
-        </Link>
+        <HeaderBrand
+          mess={mess}
+          className={styles.mastBrand}
+          logoClassName={styles.mastBrandLogo}
+          textClassName={styles.mastBrandText}
+        />
         <nav className={styles.mastNav} aria-label="Page">
           <a href="#about">About</a>
           {hasPlan && <a href="#menu">Menu</a>}

@@ -29,6 +29,7 @@ import type {
 import { FOOD } from "../../foodImages";
 import MealIcon, { pickMealKind } from "../../MealIcon";
 import styles from "./warm.module.css";
+import HeaderBrand from "../../HeaderBrand";
 import PlanTabs from "../../PlanTabs";
 import PlanScroller from "../../PlanScroller";
 
@@ -378,10 +379,12 @@ function Nav({ mess, hasPlan }: { mess: MessDetails; hasPlan: boolean }) {
   return (
     <div className={styles.navWrap}>
       <nav className={styles.nav} aria-label="Page">
-        <Link href="/" className={styles.brand}>
-          <Heart className={styles.brandHeart} />
-          MessMeals
-        </Link>
+        <HeaderBrand
+          mess={mess}
+          className={styles.brand}
+          logoClassName={styles.brandLogo}
+          textClassName={styles.brandText}
+        />
         <div className={styles.navLinks}>
           <a href="#about">About</a>
           {hasPlan && <a href="#menu">Menu</a>}
