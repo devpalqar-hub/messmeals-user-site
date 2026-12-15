@@ -38,6 +38,7 @@ export type MessListing = {
   logo: string | null;
   coverImage: string | null;
   startingPlanPrice: number | null;
+  startingPlanType: string;
   address: MessListingAddress;
   status: MessListingStatus;
   distanceKm: number | null;

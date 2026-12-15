@@ -580,7 +580,7 @@ export default function ViewAllListingsClient({
                             <small>STARTING FROM</small>
                             <strong>
                               {mess.startingPlanPrice != null
-                                ? <>₹{mess.startingPlanPrice}<span>/month</span></>
+                                ? <>₹{mess.startingPlanPrice}<span>/{mess.startingPlanType.toLowerCase()}</span></>
                                 : <span>Contact for price</span>
                               }
                             </strong>
