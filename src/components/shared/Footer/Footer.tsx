@@ -46,7 +46,7 @@ export default function Footer() {
               </h4>
               <Link href="/mess">Messes</Link>
               <Link href="/#popular-plans">Popular Plans</Link>
-              <Link href="/mess-manager">List Your Mess</Link>
+              <Link href="/mess-manager?list=true">List Your Mess</Link>
             </div>
 
             <div className={styles["link-group"]}>

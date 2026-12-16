@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import styles from "./ListMessModal.module.css";
 import { submitEnquiry } from "../../../services/enquiryService";

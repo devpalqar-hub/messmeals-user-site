@@ -6,7 +6,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { LucideInfo, BookOpen, Menu, X, ChevronRight, Plus, ArrowRight } from "lucide-react";
 import { House, Utensils } from "../../ui/SvgIcon/SvgIcon";
 import styles from "./Navbar.module.css";
-import ListMessModal from "../../ui/ListMessModal/ListMessModal";
 // import { useAuth } from "../../../context/AuthContext";
 
 const NAV_LINKS = [
@@ -22,7 +21,6 @@ function isLinkActive(pathname: string, to: string, end: boolean) {
 
 export default function Navbar() {
   const [isNavbarOpen, setIsNavbarOpen] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [underline, setUnderline] = useState({ left: 0, width: 0, opacity: 0 });
   const navCenterRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -119,7 +117,7 @@ export default function Navbar() {
 
           {/* RIGHT — CTA */}
           <div className={styles["navbar-right"]}>
-            <button className={styles["cta-btn"]} onClick={() => router.push("/mess-manager")}>
+            <button className={styles["cta-btn"]} onClick={() => router.push("/mess-manager?list=true")}>
               List Your Mess
             </button>
             {/* LOGIN / PROFILE — hidden for now, uncomment to re-enable
@@ -202,7 +200,7 @@ export default function Navbar() {
         <div className={styles["sidebar-footer"]}>
           <button
             className={styles["sidebar-cta"]}
-            onClick={() => { router.push("/mess-manager"); closeNavbar(); }}
+            onClick={() => { router.push("/mess-manager?list=true"); closeNavbar(); }}
           >
             <Plus size={16} strokeWidth={2.5} />
             List Your Mess
@@ -244,12 +242,6 @@ export default function Navbar() {
           */}
         </div>
       </div>
-
-      {/* MODAL */}
-      <ListMessModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
     </>
   );
 }

@@ -193,7 +193,7 @@ export default function MessListingRow({
                       <small>STARTING FROM</small>
                       <strong>
                         {mess.startingPlanPrice != null
-                          ? <>₹{mess.startingPlanPrice}<span>/mo</span></>
+                          ? <>₹{mess.startingPlanPrice}<span>/{mess.startingPlanType.toLowerCase()}</span></>
                           : <span className={styles["price-na"]}>Contact for price</span>
                         }
                       </strong>

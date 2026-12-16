@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import styles from "./page.module.css";
 import FaqItem from "../../../components/ui/FaqItem/FaqItem";
+import MessManagerModal from "./MessManagerModal";
 import {
   Bike,
   BarChart2,
@@ -639,6 +641,10 @@ export default function MessManagerPage() {
           </div>
         </section>
       </main>
+
+      <Suspense fallback={null}>
+        <MessManagerModal />
+      </Suspense>
     </>
   );
 }
