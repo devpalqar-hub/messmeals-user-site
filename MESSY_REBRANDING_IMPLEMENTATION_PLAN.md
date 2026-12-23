@@ -1,23 +1,22 @@
-# MessMeals — Phase 2: Messy Rebranding & Location-Specific SEO Implementation Plan
+# MessMeals — Phase 2 & 2B: Messy Rebranding & Regional SEO Implementation Plan
 
-> **Phase Status (Updated 2026-12-22):** Core Phase 2 implementation is **COMPLETED** across `/mess-manager`, Homepage (`PartnerSection`, `OwnAMess`), `/about`, and `Footer.tsx`, and verified via TypeScript, ESLint, Next.js build, and SSR HTML inspection. Store download link updates, replacement OG image creation, live Chrome visual QA, and excluded Phase 3 items remain **PENDING**.
+> **Phase Status (Updated 2026-12-23):** Phase 2 and Phase 2B implementation are **COMPLETED** across `/mess-manager`, `src/constants/messyAppLinks.ts`, Homepage (`PartnerSection`, `OwnAMess`), `/about`, and `Footer.tsx`, and verified via TypeScript, ESLint, Next.js build, SSR HTML inspection, and headless Chrome responsive/DOM QA across `360px`–`1920px`. Only the replacement OG image (`og-mess-manager.png`) and optional Phase 3 follow-ups remain **PENDING**.
 >
 > **Related Documents:** [MESSY_REBRANDING_AUDIT.md](file:///d:/messmeals-user-site/MESSY_REBRANDING_AUDIT.md) · [MESSY_REBRANDING_IMPLEMENTATION_REPORT.md](file:///d:/messmeals-user-site/MESSY_REBRANDING_IMPLEMENTATION_REPORT.md) · [MESSY_SEO_KEYWORD_MAPPING.md](file:///d:/messmeals-user-site/MESSY_SEO_KEYWORD_MAPPING.md)
 
 ## Implementation Progress Tracker
 
-### Completed in Phase 2
-- [x] **Rebranded `/mess-manager` (`src/app/(site)/mess-manager/page.tsx` & `page.module.css`):** Rewrote Hero, Features (6 verified Messy capabilities), Benefits (6 practical outcomes), 4-Step Guide, Who It Is For, 10 FAQs, Final CTA, SEO metadata (`<title>`, `description`, `openGraph`, `twitter`), and JSON-LD (`SoftwareApplication` with `PALQAR LLC` publisher, `FAQPage`, `BreadcrumbList`).
-- [x] **Added Regional Business Section (`#local-food-businesses`):** Added 3 distinct regional scenarios for **Dubai & UAE**, **Kerala**, and **Bangalore / Bengaluru** using existing CSS Module tokens and responsive breakpoints.
-- [x] **Rebranded Homepage Sections (`PartnerSection.tsx`, `PartnerSection.module.css`, `OwnAMess.tsx`):** Updated to `"Meet Messy — Your Mess Management App"`, added crawlable `<Link href="/mess-manager">Explore Messy</Link>`, and clarified MessMeals vs. Messy.
-- [x] **Rebranded About Page & Footer (`about/page.tsx`, `Footer.tsx`):** Updated all visible Mess Manager references to **Messy** with verified capabilities, and added `<Link href="/mess-manager">Mess Management Software</Link>` in Footer Explore.
-- [x] **Verification & Deliverables:** Passed `npx tsc --noEmit`, `npm run lint`, `npm run build`, and SSR HTML checks; created `MESSY_REBRANDING_IMPLEMENTATION_REPORT.md` and `MESSY_SEO_KEYWORD_MAPPING.md`.
+### Completed in Phase 2 & Phase 2B
+- [x] **Centralized Official Messy App Store Links (`src/constants/messyAppLinks.ts`):** Replaced all legacy `com.messmeals.mess` and `id6754977891` URLs across `/mess-manager`, `/about`, and Homepage `OwnAMess` with approved Android (`com.messmeals.newapp&pcampaignid=web_share`) and iOS (`id6832868886`) URLs and updated accessible labels (`Download Messy on Google Play`, `Download Messy on the App Store`).
+- [x] **Rebranded `/mess-manager` (`src/app/(site)/mess-manager/page.tsx` & `page.module.css`):** Updated metadata (`title` preserved; meta/OG/Twitter descriptions updated for Dubai, UAE, Qatar, Kerala, Bangalore), JSON-LD (`SoftwareApplication` with `PALQAR LLC` publisher & `downloadUrl`s, 11-item `FAQPage`, `BreadcrumbList`), Hero, 6 verified Features, 6 Benefits, 4 Steps, 4 Audience cards, 11 FAQs (including Qatar), and Final CTA.
+- [x] **Added 4-Region Business Section (`#local-food-businesses`):** Implemented balanced 2×2 grid (desktop & `1024px` tablet) / 1-column stack (mobile `<= 768px`) covering **Dubai & UAE**, **Qatar**, **Kerala**, and **Bangalore / Bengaluru**.
+- [x] **Rebranded Homepage Sections (`PartnerSection.tsx`, `PartnerSection.module.css`, `OwnAMess.tsx`):** Updated to `"Meet Messy — Your Mess Management App"`, added crawlable `<Link href="/mess-manager">Explore Messy</Link>`, and included **Qatar** in target regions (`Kerala, Bangalore, the UAE and Qatar`).
+- [x] **Rebranded About Page & Footer (`about/page.tsx`, `Footer.tsx`):** Updated visible branding to **Messy** with verified capabilities, updated store links, and added `<Link href="/mess-manager">Mess Management Software</Link>` in Footer Explore.
+- [x] **Verification & Deliverables:** Passed `npx tsc --noEmit`, `npm run lint`, `npm run build`, SSR HTML checks, and headless Chrome responsive QA (`360px`, `375px`, `768px`, `1024px`, `1440px`, `1920px` + `/mess-manager?list=true` modal); consolidated `MESSY_REBRANDING_IMPLEMENTATION_REPORT.md` and `MESSY_SEO_KEYWORD_MAPPING.md`.
 
-### Pending (Blocked / Excluded From Phase 2)
-- [ ] **Store Download Links (`mess-manager/page.tsx`, `about/page.tsx`, `OwnAMess.tsx`):** Still point to legacy `com.messmeals.mess` and `id6754977891` until user confirms production IDs (`com.messmeals.newapp` / `id6832868886`). **(Deployment Blocker)**
+### Pending (Deployment Blocker & Deferred Phase 3 Items)
 - [ ] **Replacement OG Image (`public/seo/og-mess-manager.png`):** Still displays old `"Mess Manager"` visual branding; `/seo/og-messy.png` must be created and linked after asset supply/approval. **(Deployment Blocker)**
-- [ ] **Live Chrome Visual QA (`360px`–`1920px`):** Blocked by Chrome DevTools connection (`DevToolsActivePort` ENOENT); inspect rendered responsive layouts & `?list=true` modal interactively in Chrome before launch.
-- [ ] **Excluded / Deferred to Phase 3:** `ListMessModal.tsx` Kerala-only district selector, `terms/page.tsx` & `privacy/page.tsx` brand alignment, `public/messappmock.png` screenshot refresh, Google Keyword Planner validation.
+- [ ] **Excluded / Deferred to Phase 3:** `ListMessModal.tsx` Kerala-only district selector (pending backend validation), `terms/page.tsx` & `privacy/page.tsx` brand alignment, `public/messappmock.png` screenshot refresh, Google Keyword Planner validation (UAE/Dubai, Qatar/Doha, Kerala, Bengaluru).
 
 ---
 

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import styles from "./page.module.css";
 import FaqItem from "../../../components/ui/FaqItem/FaqItem";
 import MessManagerModal from "./MessManagerModal";
+import { MESSY_APP_LINKS } from "../../../constants/messyAppLinks";
 import {
   Bike,
   BarChart2,
@@ -32,12 +33,12 @@ import {
 export const metadata: Metadata = {
   title: "Messy – Mess Management Software for Mess Owners",
   description:
-    "Manage meal subscriptions, billing, menus and deliveries with Messy. Explore mess management software for businesses in Dubai, the UAE, Kerala and Bangalore.",
+    "Manage subscriptions, billing, menus and deliveries with Messy. Mess management software for food businesses in Dubai, the UAE, Qatar, Kerala and Bangalore.",
   alternates: { canonical: "/mess-manager" },
   openGraph: {
     title: "Messy – Mess Management Software for Mess Owners",
     description:
-      "Manage meal subscriptions, billing, menus and deliveries with Messy. Explore mess management software for businesses in Dubai, the UAE, Kerala and Bangalore.",
+      "Manage subscriptions, billing, menus and deliveries with Messy. Mess management software for food businesses in Dubai, the UAE, Qatar, Kerala and Bangalore.",
     url: "/mess-manager",
     images: ["/seo/og-mess-manager.png"],
   },
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Messy – Mess Management Software for Mess Owners",
     description:
-      "Manage meal subscriptions, billing, menus and deliveries with Messy. Explore mess management software for businesses in Dubai, the UAE, Kerala and Bangalore.",
+      "Manage subscriptions, billing, menus and deliveries with Messy. Mess management software for food businesses in Dubai, the UAE, Qatar, Kerala and Bangalore.",
     images: ["/seo/og-mess-manager.png"],
   },
 };
@@ -173,6 +174,11 @@ const REGIONAL_SCENARIOS = [
     desc: "Running a mess in Dubai? You might have customers expecting lunch at their office and dinner at their apartment. Messy helps you organise meal plans, assign deliveries and keep track of outstanding payments across your daily operations.",
   },
   {
+    region: "Qatar",
+    title: "Manage Meal Subscriptions and Shift-Based Deliveries in Qatar",
+    desc: "Running a mess or tiffin service in Doha? Some customers may need breakfast before an early shift, while others subscribe to lunch and dinner. Messy helps you organise meal schedules, check how many portions to prepare, record payments and coordinate daily deliveries.",
+  },
+  {
     region: "Kerala",
     title: "Make Everyday Mess Management Simpler in Kerala",
     desc: "Some customers subscribe to lunch alone, while others need all three meals. With Messy, you can organise different meal plans, check daily cooking requirements and record customer payments and kitchen expenses without maintaining multiple registers.",
@@ -222,6 +228,10 @@ const FAQS = [
     a: "Yes. Mess owners, home kitchens, PG meal services, and tiffin operators in Kerala and Bangalore (Bengaluru) can use Messy to manage varied meal plans, daily kitchen prep, payments, expenses, and deliveries.",
   },
   {
+    q: "Can Messy help manage a mess or tiffin service in Qatar?",
+    a: "For a mess or tiffin service in Doha or elsewhere in Qatar, Messy can help organise customer subscriptions, plan daily meal quantities, record payments and manage deliveries for customers with different meal schedules.",
+  },
+  {
     q: "Where can I download Messy?",
     a: "Use the Google Play Store and Apple App Store links on this page to check the official app download.",
   },
@@ -231,11 +241,11 @@ function StoreButtons() {
   return (
     <div className={styles["store-btns"]}>
       <a
-        href="https://play.google.com/store/apps/details?id=com.messmeals.mess"
+        href={MESSY_APP_LINKS.android}
         target="_blank"
         rel="noopener noreferrer"
         className={styles["store-btn"]}
-        aria-label="Get it on Google Play"
+        aria-label="Download Messy on Google Play"
       >
         <img
           src="/Playstore.svg"
@@ -248,11 +258,11 @@ function StoreButtons() {
         </div>
       </a>
       <a
-        href="https://apps.apple.com/in/app/messmeals/id6754977891"
+        href={MESSY_APP_LINKS.ios}
         target="_blank"
         rel="noopener noreferrer"
         className={styles["store-btn"]}
-        aria-label="Download on the App Store"
+        aria-label="Download Messy on the App Store"
       >
         <img
           src="/Apple.svg"
@@ -290,6 +300,7 @@ export default function MessManagerPage() {
     applicationCategory: "BusinessApplication",
     operatingSystem: "Android, iOS",
     url: "https://messmeals.com/mess-manager",
+    downloadUrl: [MESSY_APP_LINKS.android, MESSY_APP_LINKS.ios],
     description:
       "Messy is a mess management app for mess owners, tiffin services, and home kitchens to manage customer subscriptions, daily menus, kitchen prep, billing and dues, expenses, deliveries, and a kitchen website.",
     publisher: {
@@ -639,7 +650,7 @@ export default function MessManagerPage() {
               <p className={styles["section-subtitle"]}>
                 Meal subscription businesses handle different customer routines
                 across every city. See how Messy supports day-to-day operations
-                in Dubai, the UAE, Kerala, and Bangalore.
+                in Dubai, the UAE, Qatar, Kerala, and Bangalore.
               </p>
             </div>
           </div>

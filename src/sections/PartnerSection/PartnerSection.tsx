@@ -100,7 +100,7 @@ export default function PartnerSection() {
             <div className={styles["partner-divider"]} />
 
             <p className={styles["partner-cta-text"]}>
-              Built for food businesses across Dubai, the UAE, Kerala, and Bangalore.
+              Built for mess owners, tiffin services and home kitchens in Kerala, Bangalore, the UAE and Qatar.
             </p>
           </div>
         </div>

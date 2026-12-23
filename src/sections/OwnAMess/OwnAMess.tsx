@@ -2,6 +2,7 @@
 
 import styles from "./OwnAMess.module.css";
 import { Store } from "../../components/ui/SvgIcon/SvgIcon";
+import { MESSY_APP_LINKS } from "../../constants/messyAppLinks";
 
 export default function OwnAMess() {
   return (
@@ -17,14 +18,14 @@ export default function OwnAMess() {
         </div>
 
         <div className={styles["store-btns"]}>
-          <a href="https://play.google.com/store/apps/details?id=com.messmeals.mess" target="_blank" rel="noopener noreferrer" className={styles["store-btn"]} aria-label="Get it on Google Play">
+          <a href={MESSY_APP_LINKS.android} target="_blank" rel="noopener noreferrer" className={styles["store-btn"]} aria-label="Download Messy on Google Play">
             <img src="/Playstore.svg" alt="Google Play" className={styles["store-btn-icon"]} />
             <div className={styles["store-btn-text"]}>
               <span className={styles["store-btn-label"]}>GET IT ON</span>
               <span className={styles["store-btn-name"]}>Google Play</span>
             </div>
           </a>
-          <a href="https://apps.apple.com/in/app/messmeals/id6754977891" target="_blank" rel="noopener noreferrer" className={styles["store-btn"]} aria-label="Download on the App Store">
+          <a href={MESSY_APP_LINKS.ios} target="_blank" rel="noopener noreferrer" className={styles["store-btn"]} aria-label="Download Messy on the App Store">
             <img src="/Apple.svg" alt="App Store" className={`${styles["store-btn-icon"]} ${styles["store-btn-icon--invert"]}`} />
             <div className={styles["store-btn-text"]}>
               <span className={styles["store-btn-label"]}>Download on the</span>
