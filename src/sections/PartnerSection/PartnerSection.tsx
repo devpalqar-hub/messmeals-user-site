@@ -1,5 +1,4 @@
-"use client";
-
+import Link from "next/link";
 import styles from "./PartnerSection.module.css";
 import {
   Smartphone,
@@ -7,50 +6,47 @@ import {
   Handshake,
   BarChart2,
   ArrowRight,
+  Globe,
 } from "lucide-react";
 import {
   Store,
   Users,
-  Settings,
 } from "../../components/ui/SvgIcon/SvgIcon";
-import { useRouter } from "next/navigation";
 
 const FEATURES = [
   {
-    icon: <Store size={18} />,
-    title: "List Your Mess Online",
-    desc: "Create your mess profile and help customers discover your meal plans.",
+    icon: <Users size={18} />,
+    title: "Subscriptions & Renewals",
+    desc: "Keep customer details, meal plans, and monthly renewals organised in one place.",
   },
   {
     icon: <FileText size={18} />,
-    title: "Manage Menus & Plans",
-    desc: "Keep your menus, meal options, and plans up to date.",
-  },
-  {
-    icon: <Users size={18} />,
-    title: "Track Customer Orders",
-    desc: "View customer orders and keep daily operations organized.",
-  },
-  {
-    icon: <Handshake size={18} />,
-    title: "Coordinate Deliveries",
-    desc: "Add delivery partners and manage your delivery operations.",
+    title: "Menus & Kitchen Planning",
+    desc: "Plan daily menus and check how many meals to prepare each day.",
   },
   {
     icon: <BarChart2 size={18} />,
-    title: "Monitor Your Business",
-    desc: "Review revenue and key business activity from your dashboard.",
+    title: "Billing, Dues & Expenses",
+    desc: "Record customer payments, track pending dues, and log kitchen expenses.",
   },
   {
-    icon: <Settings size={18} />,
-    title: "Manage It All in One App",
-    desc: "Simplify everyday mess management with one convenient app.",
+    icon: <Handshake size={18} />,
+    title: "Delivery Management",
+    desc: "Assign daily orders to delivery riders and track completions.",
+  },
+  {
+    icon: <Globe size={18} />,
+    title: "Ready-Made Kitchen Website",
+    desc: "Share your own kitchen page with menus, plans, and custom domain support.",
+  },
+  {
+    icon: <Store size={18} />,
+    title: "Get Discovered on MessMeals",
+    desc: "List your mess on MessMeals so nearby customers can find your meal plans.",
   },
 ];
 
 export default function PartnerSection() {
-  const router = useRouter();
-
   return (
     <section className={styles["partner-section"]}>
       <div className={styles["partner-container"]}>
@@ -58,20 +54,17 @@ export default function PartnerSection() {
         <div className={styles["partner-left"]}>
           <div className={styles["partner-badge"]}>
             <Smartphone size={16} />
-            <span>Built for Mess Owners & Managers</span>
+            <span>Built for Mess Owners &amp; Tiffin Services</span>
           </div>
 
           <h2 className={styles["partner-title"]}>
-            Your Mess Manager App
-            <br />
-            Made Simple with <span>MessMeals</span>
+            Meet <span>Messy</span> — Your Mess Management App
           </h2>
 
           <p className={styles["partner-subtitle"]}>
-            Looking for a simple mess manager app? MessMeals helps you list
-            your mess, manage menus and meal plans, track customer orders,
-            coordinate deliveries, and monitor your business performance —
-            all in one place.
+            Manage meal subscriptions, plan daily menus, track payments and
+            organise deliveries with Messy. List your mess on MessMeals to help
+            nearby customers discover your business.
           </p>
 
           <div className={styles["partner-features"]}>
@@ -95,20 +88,19 @@ export default function PartnerSection() {
           </div>
 
           <div className={styles["partner-cta-area"]}>
-            <button
-              type="button"
+            <Link
+              href="/mess-manager"
               className={styles["partner-btn"]}
-              onClick={() => router.push("/mess-manager")}
-              aria-label="Explore the MessMeals mess manager app"
+              aria-label="Explore Messy mess management software"
             >
-              Explore Features
+              Explore Messy
               <ArrowRight size={18} />
-            </button>
+            </Link>
 
             <div className={styles["partner-divider"]} />
 
             <p className={styles["partner-cta-text"]}>
-              Less time managing tasks. More time serving your customers.
+              Built for food businesses across Dubai, the UAE, Kerala, and Bangalore.
             </p>
           </div>
         </div>
@@ -187,7 +179,7 @@ export default function PartnerSection() {
 
           <img
             src="/messappmock.png"
-            alt="MessMeals mess manager app for managing menus and customer orders"
+            alt="Mobile app mockup showing a mess revenue overview and weekly menu editor"
             className={styles["mockup-image"]}
             loading="lazy"
           />

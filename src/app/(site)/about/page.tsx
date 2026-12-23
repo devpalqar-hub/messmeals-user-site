@@ -34,7 +34,7 @@ export default function About() {
               Searching for a mess near me? MessMeals helps you discover nearby
               messes, explore homely food, and compare available menus and daily
               or monthly meal plans. We also help mess owners manage their
-              businesses with Mess Manager, our mess management app.
+              businesses with Messy, our mess management app.
             </p>
             <div className={styles.heroActions}>
               <Link href="/" className={styles.btnPrimary}>
@@ -83,7 +83,7 @@ export default function About() {
               Finding everyday food should be simpler. MessMeals helps people
               discover nearby messes, review available menus, and compare meal
               plans in one place. We also want to help local mess owners reach
-              more customers and organize their daily work with Mess Manager,
+              more customers and organize their daily work with Messy,
               an app built for mess management.
             </p>
             <div className={styles.missionCards}>
@@ -167,17 +167,17 @@ export default function About() {
                 </div>
                 <div>
                   <h3>For Mess Owners</h3>
-                  <p>Manage daily operations with Mess Manager.</p>
+                  <p>Manage daily operations with Messy.</p>
                 </div>
               </div>
               <div className={styles.expCardBody}>
                 <ul className={styles.expList}>
-                  <li><CheckIcon /> List and manage mess locations</li>
-                  <li><CheckIcon /> Create menus and meal plans</li>
-                  <li><CheckIcon /> Organize customers and delivery partners</li>
-                  <li><CheckIcon /> Track orders and revenue information</li>
-                  <li><CheckIcon /> Manage customer wallets and discounts</li>
-                  <li><CheckIcon /> Review and filter deliveries</li>
+                  <li><CheckIcon /> Manage customer subscriptions and renewals</li>
+                  <li><CheckIcon /> Plan daily menus and cooking quantities</li>
+                  <li><CheckIcon /> Assign deliveries and update order status</li>
+                  <li><CheckIcon /> Track payments, dues, and kitchen expenses</li>
+                  <li><CheckIcon /> Generate customer invoices and receipts</li>
+                  <li><CheckIcon /> Create a ready-made kitchen website</li>
                 </ul>
                 <div className={styles.expCardFooter}>
                   <Link href="/mess-manager" className={styles.btnPrimaryDark}>
@@ -199,7 +199,7 @@ export default function About() {
               How <span>MessMeals</span> Works
             </h2>
             <p className={styles.sectionDescCentered}>
-              Find nearby messes and meal plans, or manage your mess business with Mess Manager.
+              Find nearby messes and meal plans on MessMeals, or manage your mess business with Messy.
             </p>
           </div>
 
@@ -293,7 +293,7 @@ export default function About() {
               and <span>local food.</span>
             </h2>
             <p className={styles.sectionDesc}>
-              MessMeals makes it easier to explore nearby messes and available meal plans, while Mess Manager helps owners organize daily operations.
+              MessMeals makes it easier to explore nearby messes and available meal plans, while Messy helps owners organize daily operations.
             </p>
           </div>
 
@@ -340,7 +340,7 @@ export default function About() {
               </div>
               <div className={styles.whyCardContent}>
                 <h4>Delivery Management</h4>
-                <p>Mess Manager helps owners organize delivery-related tasks.</p>
+                <p>Messy helps owners assign deliveries and track daily orders.</p>
               </div>
             </div>
             <div className={styles.whyCard}>
@@ -356,22 +356,23 @@ export default function About() {
         </div>
       </section>
 
-      {/* Mess Manager App Section */}
+      {/* Messy App Section */}
       <section className={styles.adminAppSection}>
         <div className={styles.adminAppContainer}>
           <div className={styles.adminAppContent}>
             <div className={styles.sectionBadge}>
               <StoreIconSmall />
-              <span>For Mess Owners & Managers</span>
+              <span>For Mess Owners &amp; Managers</span>
             </div>
             <h2 className={styles.sectionTitle}>
               Manage your mess <br />
-              with <span>Mess Manager.</span>
+              with <span>Messy.</span>
             </h2>
             <p className={styles.sectionDesc}>
-              Mess Manager is an app built for mess owners and managers. Organize
-              mess locations, menus, meal plans, customers, delivery partners,
-              orders, wallets, discounts and revenue information in one place.
+              Messy is a mess management app built for mess owners, tiffin
+              operators, and home kitchens. Organize customer subscriptions,
+              daily menus, kitchen preparation counts, payment records,
+              expenses, deliveries, and your kitchen website in one place.
             </p>
             <div className={styles.appStoreButtons}>
               <a
@@ -402,11 +403,11 @@ export default function About() {
               </a>
             </div>
             <Link href="/mess-manager" className={styles.learnMoreLink}>
-              Learn more about Mess Manager &rarr;
+              Learn more about Messy &rarr;
             </Link>
           </div>
           <div className={styles.adminAppImageWrapper}>
-            <img src="/messappmock.png" alt="Mess Manager app for mess owners and managers" className={styles.adminAppImage} />
+            <img src="/messappmock.png" alt="Mobile app mockup showing a mess revenue overview and weekly menu editor" className={styles.adminAppImage} />
           </div>
         </div>
       </section>
@@ -447,7 +448,7 @@ export default function About() {
                 <SettingsIconSmall />
               </div>
               <h4>Smoother operations</h4>
-              <p>Keep improving Mess Manager for everyday business tasks.</p>
+              <p>Keep improving Messy for everyday business tasks.</p>
             </div>
             <div className={styles.visionCard}>
               <div className={styles.visionCardIcon}>
@@ -469,7 +470,7 @@ export default function About() {
             </div>
             <div className={styles.bottomCtaText}>
               <h3>Find nearby messes. Compare meal plans. Manage your mess.</h3>
-              <p>MessMeals helps customers explore everyday food options, while Mess Manager gives mess owners tools to organize their business.</p>
+              <p>MessMeals helps customers explore everyday food options, while Messy gives mess owners tools to organize their business.</p>
             </div>
           </div>
           <div className={styles.bottomCtaActions}>

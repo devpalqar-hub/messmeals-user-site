@@ -12,8 +12,8 @@ export default function OwnAMess() {
         </div>
 
         <div className={styles["oam-text"]}>
-          <h2>Own a mess?</h2>
-          <p>Join our platform and reach thousands of hungry people in your area.</p>
+          <h2>Own a mess or tiffin service?</h2>
+          <p>List your kitchen on MessMeals to reach nearby customers, and manage daily subscriptions, menus, and deliveries with Messy.</p>
         </div>
 
         <div className={styles["store-btns"]}>
