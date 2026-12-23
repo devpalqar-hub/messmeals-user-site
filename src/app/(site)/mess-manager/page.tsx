@@ -6,7 +6,7 @@ import MessManagerModal from "./MessManagerModal";
 import {
   Bike,
   BarChart2,
-  Tag,
+  Globe,
   Download,
   UserPlus,
   TrendingUp,
@@ -19,9 +19,10 @@ import {
   Sparkles,
   Building2,
   UserCheck,
+  MapPin,
+  Receipt,
 } from "lucide-react";
 import {
-  Store,
   UtensilsCrossed,
   Users,
   ShieldCheck,
@@ -29,77 +30,89 @@ import {
 } from "../../../components/ui/SvgIcon/SvgIcon";
 
 export const metadata: Metadata = {
-  title: "Mess Manager App for Mess Owners | Mess Manager",
+  title: "Messy – Mess Management Software for Mess Owners",
   description:
-    "Simplify daily mess operations with the Mess Manager app. Manage menus, meal plans, customers, orders, deliveries and revenue in one place.",
+    "Manage meal subscriptions, billing, menus and deliveries with Messy. Explore mess management software for businesses in Dubai, the UAE, Kerala and Bangalore.",
   alternates: { canonical: "/mess-manager" },
   openGraph: {
-    title: "Mess Manager App for Mess Owners | Mess Manager",
+    title: "Messy – Mess Management Software for Mess Owners",
     description:
-      "Simplify daily mess operations with the Mess Manager app. Manage menus, meal plans, customers, orders, deliveries and revenue in one place.",
+      "Manage meal subscriptions, billing, menus and deliveries with Messy. Explore mess management software for businesses in Dubai, the UAE, Kerala and Bangalore.",
     url: "/mess-manager",
+    images: ["/seo/og-mess-manager.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Messy – Mess Management Software for Mess Owners",
+    description:
+      "Manage meal subscriptions, billing, menus and deliveries with Messy. Explore mess management software for businesses in Dubai, the UAE, Kerala and Bangalore.",
     images: ["/seo/og-mess-manager.png"],
   },
 };
 
 const FEATURES = [
   {
-    icon: Store,
-    title: "Manage Multiple Messes from One Account",
-    desc: "Running more than one mess? Keep them organized through a single account. Manage the menus, customers, meal plans and orders associated with your messes without constantly switching accounts.",
+    icon: Users,
+    title: "Customer and Subscription Management",
+    desc: "Keep customer details, active meal plans, and renewal dates in one place. Add members quickly, filter subscribers by plan, and track daily or monthly subscriptions without paper registers.",
   },
   {
     icon: UtensilsCrossed,
-    title: "Create Menus and Manage Meal Plans",
-    desc: "Keep your food offerings and meal plans up to date. Set your meal options and pricing, organize your plans, and make changes whenever your mess offerings change.",
+    title: "Daily Menus and Kitchen Planning",
+    desc: "Set up daily or weekly menus across breakfast, lunch, and dinner, and reuse preset menus when needed. See how many meals to cook each day before kitchen preparation begins.",
   },
   {
-    icon: Users,
-    title: "Keep Customer Details Organized",
-    desc: "Adding customers and managing recurring meal subscriptions becomes easier when their information is in one place. Keep customer details, meal plans and subscription information organized, and manage customer wallets and related transactions through the app.",
+    icon: Receipt,
+    title: "Billing and Payment Tracking",
+    desc: "Record customer payments, check pending dues, and issue invoices or receipts. Keep payment histories clear so monthly renewals and follow-ups stay accurate.",
   },
   {
     icon: Bike,
-    title: "Manage Orders and Coordinate Deliveries",
-    desc: "As your customer base grows, keeping track of orders and deliveries can become challenging. Add delivery partners, assign deliveries and check delivery records using the available statuses and filters.",
+    title: "Delivery Management",
+    desc: "Bring daily orders into one delivery list. Add delivery staff or riders, assign routes, and update delivery statuses as meals reach customers.",
   },
   {
     icon: BarChart2,
-    title: "Understand Your Mess Business Performance",
-    desc: "Want a clearer picture of how your mess is doing? Check your revenue summary, order activity, customer information and other key business metrics from the dashboard. Get a useful overview without having to gather information from different places.",
+    title: "Expenses and Business Reports",
+    desc: "Log day-to-day kitchen expenses alongside customer collections. Review revenue totals, pending payments, and cash flow summaries from your dashboard.",
   },
   {
-    icon: Tag,
-    title: "Create Offers and Discounts",
-    desc: "Give customers another reason to choose your mess. Create special offers and discounts to support your promotions and make your meal offerings more flexible.",
+    icon: Globe,
+    title: "Kitchen Website Creation",
+    desc: "Publish a ready-made kitchen website with your brand name, logo, food photos, and custom domain support—making it easy to share your plans with customers online.",
   },
 ];
 
 const BENEFITS = [
   {
     icon: Layers,
-    title: "Keep everything organized",
-    desc: "Bring customer information, meal plans, orders and delivery operations together.",
+    title: "Know who has an active plan",
+    desc: "See active subscribers, meal preferences, and upcoming renewals at a glance without flipping through notebooks.",
   },
   {
-    icon: Store,
-    title: "Manage from one account",
-    desc: "Access multiple messes without maintaining a separate account for every location.",
+    icon: UtensilsCrossed,
+    title: "Cook the right amount each day",
+    desc: "Match daily menus with active subscriptions so your kitchen prepares accurate meal quantities.",
+  },
+  {
+    icon: Receipt,
+    title: "Follow up on pending dues easily",
+    desc: "Spot unpaid balances and partial collections early so month-end follow-ups stay straightforward.",
+  },
+  {
+    icon: Users,
+    title: "Handle different plans side by side",
+    desc: "Manage single-meal, two-meal, weekday, and full-month subscribers together without separate spreadsheets.",
+  },
+  {
+    icon: Bike,
+    title: "Keep daily deliveries on track",
+    desc: "Give riders clear delivery lists and track order completions across residential and office stops.",
   },
   {
     icon: CheckCircle2,
-    title: "Stay on top of orders",
-    desc: "Organize orders and delivery assignments as part of your daily workflow.",
-  },
-  {
-    icon: BarChart2,
-    title: "Understand your business better",
-    desc: "Check revenue and important business information from your dashboard.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Grow at your own pace",
-    desc: "Manage your operations as your customer base or number of mess locations increases.",
+    title: "Cut down repetitive manual work",
+    desc: "Replace scattered WhatsApp notes and paper registers with one clear mess management system.",
   },
 ];
 
@@ -107,26 +120,26 @@ const STEPS = [
   {
     number: 1,
     Icon: Download,
-    title: "Download Mess Manager",
-    desc: "Get the app from the Google Play Store or Apple App Store, where available, and start setting up your mess business.",
+    title: "Download the App",
+    desc: "Install the mobile app on Android or iPhone and set up your food business profile.",
   },
   {
     number: 2,
     Icon: Settings,
-    title: "Add Your Mess Details",
-    desc: "Set up your mess information, create your menu and configure the meal plans and pricing you offer.",
+    title: "Set Menus and Meal Plans",
+    desc: "Add your meal plans, pricing, and weekly breakfast, lunch, or dinner schedules.",
   },
   {
     number: 3,
     Icon: UserPlus,
-    title: "Add Customers and Delivery Partners",
-    desc: "Organize customer details and meal subscriptions, then add the delivery partners who help you fulfil orders.",
+    title: "Add Customers and Riders",
+    desc: "Enter subscriber details, assign their meal plans, and add the staff handling daily deliveries.",
   },
   {
     number: 4,
     Icon: TrendingUp,
-    title: "Manage Your Daily Operations",
-    desc: "Use Mess Manager to manage menus, orders, deliveries, customer wallets and revenue information from one place.",
+    title: "Run Daily Operations",
+    desc: "Check cooking quantities, assign deliveries, and record collections and kitchen expenses each day.",
   },
 ];
 
@@ -134,61 +147,83 @@ const AUDIENCES = [
   {
     icon: UserCheck,
     title: "Mess Owners",
-    desc: "Mess owners who want to keep daily business activities organized.",
+    desc: "Owners who want a clear daily view of active subscribers, collections, expenses, and deliveries.",
   },
   {
-    icon: Store,
-    title: "Mess Managers",
-    desc: "Mess managers who handle menus, customers, meal plans and orders.",
+    icon: UtensilsCrossed,
+    title: "Tiffin Service Operators",
+    desc: "Tiffin kitchens managing recurring weekly or monthly meal boxes across offices and homes.",
   },
   {
     icon: Users,
-    title: "Operations Teams",
-    desc: "Operations teams responsible for coordinating customers, deliveries and routine tasks.",
+    title: "Mess Managers & Kitchen Staff",
+    desc: "Managers handling daily menu updates, meal prep counts, renewals, and rider assignments.",
   },
   {
     icon: Building2,
-    title: "Multi-Location Mess Businesses",
-    desc: "Multi-location mess businesses that need to manage multiple messes from one account.",
+    title: "Home Kitchens & Hostel Messes",
+    desc: "Independent home kitchens and hostel mess operators replacing manual registers with mess management software.",
+  },
+];
+
+const REGIONAL_SCENARIOS = [
+  {
+    region: "Dubai & UAE",
+    title: "Manage Monthly Meal Subscriptions and Deliveries in Dubai & the UAE",
+    desc: "Running a mess in Dubai? You might have customers expecting lunch at their office and dinner at their apartment. Messy helps you organise meal plans, assign deliveries and keep track of outstanding payments across your daily operations.",
+  },
+  {
+    region: "Kerala",
+    title: "Make Everyday Mess Management Simpler in Kerala",
+    desc: "Some customers subscribe to lunch alone, while others need all three meals. With Messy, you can organise different meal plans, check daily cooking requirements and record customer payments and kitchen expenses without maintaining multiple registers.",
+  },
+  {
+    region: "Bangalore / Bengaluru",
+    title: "Manage PG Meals, Office Lunches and Tiffin Services in Bangalore",
+    desc: "A weekday office lunch subscription works differently from a full-month PG meal plan. Messy helps you manage both in Bengaluru, so you can check who's receiving meals, plan what to prepare and organise deliveries for the day.",
   },
 ];
 
 const FAQS = [
   {
-    q: "What is a mess manager app?",
-    a: "A mess manager app helps mess owners and managers organize the day-to-day activities involved in running a mess business. It can help manage menus, meal plans, customers, orders, deliveries and business reports. Mess Manager brings these functions together in one app.",
+    q: "What is Messy?",
+    a: "Messy is a mess management app built for mess owners, tiffin service operators, and home kitchens. It brings customer subscriptions, daily menus, kitchen preparation counts, payment records, expenses, and deliveries together in one app.",
   },
   {
-    q: "What is the Mess Manager app used for?",
-    a: "Mess Manager helps you manage mess locations, menus, meal plans, customer information, orders, delivery partners, customer wallets, offers and revenue summaries.",
+    q: "How does mess management software work?",
+    a: "Instead of tracking subscribers in notebooks and chat threads, you add your meal plans, menus, and customers once. Each day, you can check how many meals to prepare, assign deliveries to riders, and record customer payments and kitchen expenses.",
   },
   {
-    q: "Can I manage multiple messes using Mess Manager?",
-    a: "Mess Manager supports managing multiple messes from a single account. You can organize their menus, customers, plans, orders, deliveries and business information in one place.",
+    q: "Can I manage monthly meal subscriptions with Messy?",
+    a: "Yes. You can create custom meal plans and pricing, assign customers to daily or monthly subscriptions, filter members by plan, and track active subscriptions and renewals.",
   },
   {
-    q: "Can I manage customer meal plans and subscriptions?",
-    a: "Yes. You can add customers, manage their meal plan details and organize subscription information. The app also supports customer wallet and transaction management.",
+    q: "How can I track customer payments and pending dues?",
+    a: "Messy lets you record customer payments, view pending dues and balances, and generate invoices or receipts so you know who has paid and who needs a reminder.",
   },
   {
-    q: "Can I manage menus and meal prices?",
-    a: "Yes. You can create and update menus, configure meal options and manage the pricing and meal plans offered by your mess.",
+    q: "Can Messy help manage a tiffin service?",
+    a: "Yes. Tiffin services can use Messy to organise recurring meal schedules, plan daily food quantities, assign delivery staff, and track payments and kitchen expenses.",
   },
   {
-    q: "Does the Mess Manager app support delivery management?",
-    a: "Yes. You can add delivery partners, assign deliveries and organize delivery records using the available filters and statuses.",
+    q: "How does Messy help with daily kitchen preparation?",
+    a: "By connecting your daily or weekly menus with active customer subscriptions, Messy helps your kitchen estimate what needs to be cooked each day before preparation starts.",
   },
   {
-    q: "Can I check my mess business revenue?",
-    a: "Yes. The dashboard provides a revenue summary along with information about orders, customers, delivery partners and other business metrics to help you review your operations.",
+    q: "Does Messy support delivery management and a kitchen website?",
+    a: "Yes. You can group daily orders into a delivery list, assign them to riders, and update delivery statuses. Messy also includes a ready-made kitchen website builder with custom domain support.",
   },
   {
-    q: "Where can I download the Mess Manager app?",
-    a: "Check the official Mess Manager download links for availability on the Google Play Store and Apple App Store.",
+    q: "Is Messy suitable for mess businesses in Dubai and the UAE?",
+    a: "Yes. Food businesses in Dubai and across the UAE can use Messy to manage monthly meal subscriptions, office and residential deliveries, and pending customer payments. Messy is also listed on the UAE Apple App Store.",
   },
   {
-    q: "Is the Mess Manager app free to use?",
-    a: "Check the app's official listing or current pricing information for its latest usage terms and any applicable charges.",
+    q: "Can Messy be used by mess and tiffin businesses in Kerala and Bangalore?",
+    a: "Yes. Mess owners, home kitchens, PG meal services, and tiffin operators in Kerala and Bangalore (Bengaluru) can use Messy to manage varied meal plans, daily kitchen prep, payments, expenses, and deliveries.",
+  },
+  {
+    q: "Where can I download Messy?",
+    a: "Use the Google Play Store and Apple App Store links on this page to check the official app download.",
   },
 ];
 
@@ -234,7 +269,6 @@ function StoreButtons() {
 }
 
 export default function MessManagerPage() {
-  // Structured Data Schema for SEO
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -251,11 +285,36 @@ export default function MessManagerPage() {
   const appSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Mess Manager",
+    name: "Messy",
+    alternateName: "Messy - The Mess Manager",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Android, iOS",
+    url: "https://messmeals.com/mess-manager",
     description:
-      "Mess Manager is an app for mess owners and managers to handle menus, meal plans, customers, orders, delivery partners, customer wallets, offers, and business revenue.",
+      "Messy is a mess management app for mess owners, tiffin services, and home kitchens to manage customer subscriptions, daily menus, kitchen prep, billing and dues, expenses, deliveries, and a kitchen website.",
+    publisher: {
+      "@type": "Organization",
+      name: "PALQAR LLC",
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://messmeals.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Messy – Mess Management Software",
+        item: "https://messmeals.com/mess-manager",
+      },
+    ],
   };
 
   return (
@@ -268,6 +327,10 @@ export default function MessManagerPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
 
       <main className={styles.page}>
         {/* HERO SECTION */}
@@ -275,37 +338,23 @@ export default function MessManagerPage() {
           <div className={styles["hero-left"]}>
             <div className={styles["hero-badge"]}>
               <Smartphone size={15} />
-              <span>For Mess Owners &amp; Managers</span>
+              <span>For Mess Owners, Tiffin Services &amp; Home Kitchens</span>
             </div>
             <h1 className={styles["hero-title"]}>
-              Run Your Mess Business More Easily with{" "}
-              <span className={styles["hero-highlight"]}>Mess Manager</span>
+              Run Your Mess Business with{" "}
+              <span className={styles["hero-highlight"]}>Messy</span>
             </h1>
             <div className={styles["hero-text-block"]}>
               <p>
-                Running a mess means keeping track of menus, meal plans, customers,
-                daily orders, deliveries and business earnings. When everything is
-                managed separately, even simple tasks can take up more time than
-                they should.
-              </p>
-              <p>
-                <strong className={styles["hero-lead"]}>
-                  Mess Manager is an app that brings your daily mess operations
-                  together in one place.
-                </strong>{" "}
-                Manage menus, organize customer information, coordinate
-                deliveries and check your business performance from a single app.
-              </p>
-              <p>
-                Whether you run one mess or manage multiple locations, Mess
-                Manager helps you stay organized and spend more time focusing on
-                your customers.
+                Know how many meals to prepare, who has paid, whose subscription
+                is due and which deliveries are pending. Messy brings your
+                everyday mess management tasks together in one easy-to-use app.
               </p>
             </div>
 
             <div className={styles["hero-actions"]}>
               <a href="#download" className={styles["hero-btn-primary"]}>
-                Download the App <ArrowRight size={17} />
+                Download Messy <ArrowRight size={17} />
               </a>
               <a href="#how-it-works" className={styles["hero-btn-secondary"]}>
                 See How It Works
@@ -314,9 +363,9 @@ export default function MessManagerPage() {
 
             <div className={styles["trust-row"]}>
               {[
-                "Built for mess owners and managers",
+                "Built for mess and tiffin owners",
                 "Available on Android and iPhone",
-                "Manage multiple messes",
+                "Subscriptions, billing & deliveries",
               ].map((label) => (
                 <div key={label} className={styles["trust-item"]}>
                   <ShieldCheck size={15} />
@@ -387,7 +436,7 @@ export default function MessManagerPage() {
             </div>
             <img
               src="/messappmock.png"
-              alt="Mess Manager app dashboard"
+              alt="Mobile app mockup showing a mess revenue overview and weekly menu editor"
               className={styles["hero-mockup"]}
             />
           </div>
@@ -401,14 +450,12 @@ export default function MessManagerPage() {
             </div>
             <div>
               <h2 className={styles["section-title"]}>
-                Everything You Need to Manage Your Mess in One Place
+                Everything You Need to Manage Your Mess
               </h2>
               <p className={styles["section-subtitle"]}>
-                A mess business involves more than preparing and serving meals.
-                You also need to manage customers, update menus, organize orders
-                and keep an eye on your earnings. Mess Manager helps you handle
-                these everyday responsibilities without jumping between
-                different tools.
+                Messy puts customer subscriptions, kitchen planning, billing
+                records, expenses, and deliveries into one practical mess
+                management software.
               </p>
             </div>
           </div>
@@ -430,7 +477,7 @@ export default function MessManagerPage() {
 
           <div className={styles["features-cta"]}>
             <a href="#how-it-works" className={styles["features-cta-btn"]}>
-              Explore Mess Manager <ArrowRight size={17} />
+              See How Messy Works <ArrowRight size={17} />
             </a>
           </div>
         </section>
@@ -443,23 +490,12 @@ export default function MessManagerPage() {
             </div>
             <div>
               <h2 className={styles["section-title"]}>
-                Less Time Managing Tasks. More Time Growing Your Mess.
+                Less Manual Follow-Up. Clearer Daily Control.
               </h2>
               <p className={styles["section-subtitle"]}>
-                Managing a mess can keep you busy throughout the day. From
-                answering customer questions to coordinating orders and
-                deliveries, there is always something that needs your attention.
-              </p>
-              <p
-                style={{
-                  margin: "8px 0 0",
-                  fontSize: "14.5px",
-                  color: "#2E402E",
-                  fontWeight: 600,
-                }}
-              >
-                Mess Manager is designed to make these everyday responsibilities
-                easier to handle.
+                Instead of checking separate registers and chat threads between
+                meal times, keep the answers you need for the day right in front
+                of you.
               </p>
             </div>
           </div>
@@ -484,8 +520,8 @@ export default function MessManagerPage() {
           <div className={styles["benefits-callout"]}>
             <Sparkles size={20} />
             <span>
-              With Mess Manager, you have one convenient place to manage the
-              essential activities involved in running your mess business.
+              Messy keeps your daily meal counts, customer dues, kitchen
+              expenses, and delivery lists organised in one place.
             </span>
           </div>
         </section>
@@ -498,11 +534,11 @@ export default function MessManagerPage() {
             </div>
             <div>
               <h2 className={styles["section-title"]}>
-                Get Started with the Mess Manager App in Four Simple Steps
+                Get Started with Messy in Four Simple Steps
               </h2>
               <p className={styles["section-subtitle"]}>
-                Set up your operations in minutes and take full control of your
-                mess business.
+                Set up your plans, menus, and customer list so your daily
+                routine runs smoothly.
               </p>
             </div>
           </div>
@@ -538,7 +574,7 @@ export default function MessManagerPage() {
             style={{ marginTop: "44px" }}
           >
             <a href="#download" className={styles["features-cta-btn"]}>
-              Get Started with Mess Manager <ArrowRight size={17} />
+              Get Started with Messy <ArrowRight size={17} />
             </a>
           </div>
         </section>
@@ -554,9 +590,8 @@ export default function MessManagerPage() {
                 A Mess Management App Built for People Who Run a Mess
               </h2>
               <p className={styles["section-subtitle"]}>
-                Every mess business has its own daily routine. Some serve regular
-                customers on recurring meal plans, while others handle multiple
-                mess locations and delivery operations.
+                Whether you run a neighbourhood mess, a home kitchen, or a daily
+                tiffin service, Messy adapts to how your team serves customers.
               </p>
             </div>
           </div>
@@ -578,17 +613,49 @@ export default function MessManagerPage() {
 
           <div className={styles["audience-callout"]}>
             <p>
-              Whether you are managing a small local mess or coordinating
-              multiple locations, Mess Manager helps bring your day-to-day
-              operations together.
+              Whether you serve regular monthly subscribers or manage daily
+              tiffin routes, Messy helps keep everyday work clear.
             </p>
-            <a href="#download" className={styles["features-cta-btn"]}>
-              Start Managing Today <ArrowRight size={17} />
+            <a
+              href="#download"
+              className={styles["features-cta-btn"]}
+              style={{ marginTop: "18px" }}
+            >
+              Download Messy <ArrowRight size={17} />
             </a>
           </div>
         </section>
 
-        {/* SECTION 6: FREQUENTLY ASKED QUESTIONS */}
+        {/* SECTION 6: LOCATION-SPECIFIC BUSINESS CONTENT */}
+        <section className={styles.locations} id="local-food-businesses">
+          <div className={styles["section-header"]}>
+            <div className={styles["section-icon-wrap"]}>
+              <MapPin size={22} />
+            </div>
+            <div>
+              <h2 className={styles["section-title"]}>
+                Mess Management Software for Local Food Businesses
+              </h2>
+              <p className={styles["section-subtitle"]}>
+                Meal subscription businesses handle different customer routines
+                across every city. See how Messy supports day-to-day operations
+                in Dubai, the UAE, Kerala, and Bangalore.
+              </p>
+            </div>
+          </div>
+
+          <div className={styles["locations-grid"]}>
+            {REGIONAL_SCENARIOS.map((item) => (
+              <article key={item.region} className={styles["location-card"]}>
+                <span className={styles["location-label"]}>{item.region}</span>
+                <h3 className={styles["location-title"]}>{item.title}</h3>
+                <p className={styles["location-desc"]}>{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 7: FREQUENTLY ASKED QUESTIONS */}
         <section className={styles.faq} id="faq">
           <div className={styles["faq-header"]}>
             <div className={styles["section-icon-wrap"]}>
@@ -596,11 +663,11 @@ export default function MessManagerPage() {
             </div>
             <div>
               <h2 className={styles["section-title"]}>
-                Frequently Asked Questions About the Mess Manager App
+                Frequently Asked Questions About Messy
               </h2>
               <p className={styles["section-subtitle"]}>
-                Everything you need to know about Mess Manager and how it
-                simplifies mess operations.
+                Straight answers about Messy, meal subscription management, and
+                getting started.
               </p>
             </div>
           </div>
@@ -621,20 +688,16 @@ export default function MessManagerPage() {
             <div className={styles["cta-text"]}>
               <h2>Ready to Make Mess Management Easier?</h2>
               <p>
-                You started your mess business to serve good food and build lasting
-                customer relationships, not to spend your whole day switching
-                between tasks.
+                You started your food business to serve good meals and build
+                steady customer relationships—not to spend evenings sorting
+                through paper registers and payment follow-ups.
               </p>
               <p>
-                Bring your menus, meal plans, customers, orders and delivery
-                operations together with Mess Manager.
-              </p>
-              <p>
-                Get started with a simpler way to organize your mess business and
-                focus on serving your customers.
+                Keep your meal plans, daily kitchen prep, billing records,
+                expenses, and deliveries together in Messy.
               </p>
               <span className={styles["cta-tagline"]}>
-                Mess Manager — A simpler way to manage your mess business.
+                Messy — A simpler way to manage your mess business.
               </span>
             </div>
             <StoreButtons />

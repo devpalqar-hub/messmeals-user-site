@@ -693,7 +693,63 @@
 }
 
 /* ─────────────────────────────────────────
-   SECTION 6 — FAQ
+   SECTION 6 — LOCAL FOOD BUSINESSES
+───────────────────────────────────────── */
+.locations {
+  padding: 80px 80px;
+  background: #FAFCF9;
+  border-bottom: 1px solid #E3EAE1;
+  box-sizing: border-box;
+}
+
+.locations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.location-card {
+  background: #ffffff;
+  border: 1px solid #E3EAE1;
+  border-radius: 18px;
+  padding: 28px 24px;
+  box-shadow: 0 4px 14px rgba(28, 58, 28, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.location-label {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2E7D32;
+  background: #EAF7E5;
+  padding: 4px 10px;
+  border-radius: 8px;
+  letter-spacing: 0.2px;
+}
+
+.location-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: #101C10;
+  margin: 2px 0 0;
+  line-height: 1.3;
+}
+
+.location-desc {
+  font-size: 14px;
+  color: #617061;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────
+   SECTION 7 — FAQ
 ───────────────────────────────────────── */
 .faq {
   padding: 80px 80px;
@@ -931,6 +987,14 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .locations {
+    padding: 64px 40px;
+  }
+
+  .locations-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .faq {
     padding: 64px 40px;
   }
@@ -1128,6 +1192,23 @@
   .audience-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+
+  .locations {
+    padding: 48px 24px;
+  }
+
+  .location-card {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+
+  .location-title {
+    font-size: 15.5px;
+  }
+
+  .location-desc {
+    font-size: 13.5px;
   }
 
   .how-it-works .section-title {
@@ -1340,8 +1421,14 @@
 
   .features,
   .benefits,
-  .audience {
+  .audience,
+  .locations {
     padding: 40px 16px;
+  }
+
+  .location-card {
+    padding: 18px 16px;
+    border-radius: 14px;
   }
 
   .feature-card {
@@ -1526,7 +1613,8 @@
   }
 
   .features,
-  .how-it-works {
+  .how-it-works,
+  .locations {
     padding: 32px 14px;
   }
 
