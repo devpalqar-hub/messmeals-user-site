@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import styles from "./page.module.css";
 import Link from "next/link";
+import { MESSY_APP_LINKS } from "../../../constants/messyAppLinks";
 
 export const metadata: Metadata = {
   title: "About MessMeals | Our Mission & Platform",
@@ -376,11 +377,11 @@ export default function About() {
             </p>
             <div className={styles.appStoreButtons}>
               <a
-                href="https://play.google.com/store/apps/details?id=com.messmeals.mess"
+                href={MESSY_APP_LINKS.android}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.storeBtn}
-                aria-label="Get it on Google Play"
+                aria-label="Download Messy on Google Play"
               >
                 <img src="/Playstore.svg" alt="Google Play" className={styles.storeBtnIcon} />
                 <div className={styles.storeBtnText}>
@@ -389,11 +390,11 @@ export default function About() {
                 </div>
               </a>
               <a
-                href="https://apps.apple.com/in/app/messmeals/id6754977891"
+                href={MESSY_APP_LINKS.ios}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.storeBtn}
-                aria-label="Download on the App Store"
+                aria-label="Download Messy on the App Store"
               >
                 <img src="/Apple.svg" alt="App Store" className={`${styles.storeBtnIcon} ${styles.storeBtnIconInvert}`} />
                 <div className={styles.storeBtnText}>
