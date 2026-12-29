@@ -7,6 +7,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   Bike,
+  CalendarDays,
+  CookingPot,
   Globe,
   Plus,
   ReceiptText,
@@ -17,12 +19,14 @@ import MessManagerModal from "./MessManagerModal";
 import MessyTour from "../../../components/messy/MessyTour";
 import { MESSY_APP_LINKS } from "../../../constants/messyAppLinks";
 import {
-  MESSY_EXTRA_FEATURES,
+  MESSY_COPY,
   MESSY_FAQS,
+  MESSY_FEATURES,
   MESSY_REGIONS,
+  MESSY_SCREEN_CHOICES,
   MESSY_SEO,
   MESSY_STEPS,
-  type MessyExtraFeature,
+  type MessyFeature,
 } from "../../../data/messyAppData";
 import styles from "./page.module.css";
 
@@ -52,20 +56,27 @@ export const metadata: Metadata = {
   },
 };
 
-function ExtraFeatureIcon({ icon }: { icon: MessyExtraFeature["icon"] }) {
+function FeatureIcon({ icon }: { icon: MessyFeature["icon"] }) {
   switch (icon) {
     case "users":
       return <Users aria-hidden="true" />;
-    case "receipt-text":
-      return <ReceiptText aria-hidden="true" />;
+    case "calendar-days":
+      return <CalendarDays aria-hidden="true" />;
+    case "cooking-pot":
+      return <CookingPot aria-hidden="true" />;
     case "bike":
       return <Bike aria-hidden="true" />;
+    case "receipt-text":
+      return <ReceiptText aria-hidden="true" />;
     case "globe":
       return <Globe aria-hidden="true" />;
   }
 }
 
 export default function MessManagerPage() {
+  const dashboardScreen = MESSY_SCREEN_CHOICES[0];
+  const customersScreen = MESSY_SCREEN_CHOICES[1];
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -151,10 +162,7 @@ export default function MessManagerPage() {
                 for busy kitchens.
               </h1>
 
-              <p>
-                How many meals should you cook today? Who still needs to pay?
-                Manage subscriptions, payments and deliveries from your phone.
-              </p>
+              <p>{MESSY_COPY.hero.body}</p>
 
               <div className={styles.links}>
                 <a className={`${styles.btn} ${styles.dark}`} href="#download">
@@ -168,51 +176,54 @@ export default function MessManagerPage() {
               </div>
             </div>
 
-            <div className={styles.art}>
-              <div className={styles.orbit} aria-hidden="true" />
-              <div
-                className={`${styles.orbit} ${styles.orbitEdge}`}
-                aria-hidden="true"
-              />
-              <div className={styles.burst} aria-hidden="true">
-                <b />
-                <b />
-                <b />
-              </div>
-              <svg
-                className={styles.star}
-                aria-hidden="true"
-                viewBox="0 0 64 64"
-              >
-                <path
-                  d="M32 5v54M5 32h54M13 13l38 38M13 51l38-38"
-                  stroke="currentColor"
-                  strokeWidth="7"
-                  strokeLinecap="round"
-                />
-              </svg>
-
-              <div className={styles.duo}>
-                <Image
-                  src="/mess-manager/balance-phone.webp"
-                  alt=""
-                  width={646}
-                  height={1327}
-                  sizes="(max-width: 820px) 38vw, 19vw"
-                  loading="eager"
+            <div className={styles.figure}>
+              <div className={styles.art}>
+                <div className={styles.orbit} aria-hidden="true" />
+                <div
+                  className={`${styles.orbit} ${styles.orbitEdge}`}
                   aria-hidden="true"
-                  className={styles.back}
                 />
-                <Image
-                  src="/mess-manager/cooking-phone.webp"
-                  alt="The cooking list shows 24 meal units, with separate breakfast, lunch and dinner counts."
-                  width={646}
-                  height={1327}
-                  sizes="(max-width: 820px) 44vw, 22vw"
-                  preload
-                  className={styles.front}
-                />
+                <div className={styles.burst} aria-hidden="true">
+                  <b />
+                  <b />
+                  <b />
+                </div>
+                <svg
+                  className={styles.star}
+                  aria-hidden="true"
+                  viewBox="0 0 64 64"
+                >
+                  <path
+                    d="M32 5v54M5 32h54M13 13l38 38M13 51l38-38"
+                    stroke="currentColor"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                  />
+                </svg>
+
+                <div className={styles.duo}>
+                  <Image
+                    src={customersScreen.src}
+                    alt=""
+                    width={customersScreen.width}
+                    height={customersScreen.height}
+                    sizes="(max-width: 820px) 38vw, 19vw"
+                    loading="eager"
+                    aria-hidden="true"
+                    className={styles.back}
+                  />
+                  <Image
+                    src={dashboardScreen.src}
+                    alt={dashboardScreen.alt}
+                    width={dashboardScreen.width}
+                    height={dashboardScreen.height}
+                    sizes="(max-width: 820px) 44vw, 22vw"
+                    preload
+                    className={styles.front}
+                  />
+                </div>
               </div>
+              <small className={styles.sample}>{MESSY_COPY.sampleNote}</small>
             </div>
           </div>
         </section>
@@ -224,28 +235,41 @@ export default function MessManagerPage() {
           className={styles.wrap}
           headerSlot={
             <>
-              <h2>A closer look at your day.</h2>
-              <p>Choose a task to see the screen you’ll use in the app.</p>
+              <h2>{MESSY_COPY.tour.heading}</h2>
+              <p>{MESSY_COPY.tour.intro}</p>
             </>
           }
         />
 
-        {/* C. CAPABILITIES */}
+        {/* C. CAPABILITIES & EXAMPLE KITCHEN DAY */}
         <section className={`${styles.wrap} ${styles.block}`} id="features">
           <span id="benefits" className={styles.anchorAlias} aria-hidden="true" />
-          <h2>From sign-up to delivery</h2>
+          <h2 className={styles.featuresHeading}>{MESSY_COPY.featuresTitle}</h2>
 
-          <div className={styles.four}>
-            {MESSY_EXTRA_FEATURES.map((feat) => (
+          <div className={styles.featuresGrid}>
+            {MESSY_FEATURES.map((feat) => (
               <article key={feat.heading}>
                 <i className={styles.featureIcon}>
-                  <ExtraFeatureIcon icon={feat.icon} />
+                  <FeatureIcon icon={feat.icon} />
                 </i>
                 <h3>{feat.heading}</h3>
                 <p>{feat.body}</p>
               </article>
             ))}
           </div>
+
+          <aside className={styles.example}>
+            <div>
+              <small className={styles.exampleLabel}>
+                {MESSY_COPY.example.label}
+              </small>
+              <h3>{MESSY_COPY.example.heading}</h3>
+              <p>{MESSY_COPY.example.body}</p>
+            </div>
+            <strong className={styles.exampleFormula}>
+              {MESSY_COPY.example.formula}
+            </strong>
+          </aside>
         </section>
 
         {/* D. HOW IT WORKS */}

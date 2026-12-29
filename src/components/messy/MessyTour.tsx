@@ -2,8 +2,21 @@
 
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
-import { ArrowRight, CalendarDays, CookingPot, Wallet } from "lucide-react";
-import { MESSY_SCREEN_CHOICES, type MessyScreenChoice } from "../../data/messyAppData";
+import {
+  Bike,
+  CalendarDays,
+  ChartLine,
+  Contact,
+  CookingPot,
+  Users,
+} from "lucide-react";
+import {
+  MESSY_COPY,
+  MESSY_HOME_SCREEN_KEYS,
+  MESSY_SCREEN_CHOICES,
+  type MessyScreenChoice,
+  type MessyScreenKey,
+} from "../../data/messyAppData";
 import styles from "./MessyTour.module.css";
 
 interface MessyTourProps {
@@ -16,12 +29,33 @@ interface MessyTourProps {
 
 function ScreenIcon({ icon }: { icon: MessyScreenChoice["icon"] }) {
   switch (icon) {
+    case "chart-line":
+      return <ChartLine className={styles.choiceIcon} aria-hidden="true" />;
+    case "users":
+      return <Users className={styles.choiceIcon} aria-hidden="true" />;
     case "cooking-pot":
       return <CookingPot className={styles.choiceIcon} aria-hidden="true" />;
     case "calendar-days":
       return <CalendarDays className={styles.choiceIcon} aria-hidden="true" />;
-    case "wallet":
-      return <Wallet className={styles.choiceIcon} aria-hidden="true" />;
+    case "bike":
+      return <Bike className={styles.choiceIcon} aria-hidden="true" />;
+    case "contact":
+      return <Contact className={styles.choiceIcon} aria-hidden="true" />;
+  }
+}
+
+function getImageSizes(key: MessyScreenKey): string {
+  switch (key) {
+    case "prep":
+      return "(max-width: 820px) 44vw, 22vw";
+    case "dashboard":
+      return "(max-width: 820px) 46vw, 23vw";
+    case "customers":
+    case "deliveries":
+      return "(max-width: 820px) 48vw, 24vw";
+    case "menus":
+    case "riders":
+      return "(max-width: 820px) 51vw, 26vw";
   }
 }
 
@@ -32,8 +66,17 @@ export default function MessyTour({
   headerSlot,
   footerSlot,
 }: MessyTourProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeChoice = MESSY_SCREEN_CHOICES[activeIndex];
+  const screens =
+    variant === "homepage"
+      ? MESSY_HOME_SCREEN_KEYS.map(
+          (key) =>
+            MESSY_SCREEN_CHOICES.find((item) => item.key === key) as MessyScreenChoice
+        )
+      : MESSY_SCREEN_CHOICES;
+
+  const [activeKey, setActiveKey] = useState<MessyScreenKey>(screens[0].key);
+  const activeChoice =
+    screens.find((item) => item.key === activeKey) ?? screens[0];
 
   const containerClass = [
     styles.tour,
@@ -49,17 +92,16 @@ export default function MessyTour({
         {headerSlot}
 
         <div className={styles.choices} role="group" aria-label="App screens">
-          {MESSY_SCREEN_CHOICES.map((choice, idx) => (
+          {screens.map((choice) => (
             <button
               key={choice.key}
               type="button"
               className={styles.choiceBtn}
-              aria-pressed={activeIndex === idx}
-              onClick={() => setActiveIndex(idx)}
+              aria-pressed={activeKey === choice.key}
+              onClick={() => setActiveKey(choice.key)}
             >
               <ScreenIcon icon={choice.icon} />
               <span>{choice.label}</span>
-              <ArrowRight className={styles.choiceArrow} aria-hidden="true" />
             </button>
           ))}
         </div>
@@ -69,42 +111,31 @@ export default function MessyTour({
 
       <div className={styles.demo}>
         <div className={styles.display}>
-          {MESSY_SCREEN_CHOICES.map((choice, idx) => (
+          {screens.map((choice) => (
             <div
               key={choice.key}
-              data-view={idx}
+              data-screen={choice.key}
               className={styles.viewFrame}
-              hidden={activeIndex !== idx}
+              hidden={activeKey !== choice.key}
             >
               <Image
-                src={choice.image}
+                src={choice.src}
                 alt={choice.alt}
-                width={646}
-                height={1327}
-                loading="eager"
-                sizes={
-                  idx === 1
-                    ? "(max-width: 820px) 74vw, 36vw"
-                    : idx === 2
-                      ? "(max-width: 820px) 52vw, 25vw"
-                      : "(max-width: 820px) 44vw, 21vw"
-                }
+                width={choice.width}
+                height={choice.height}
+                loading="lazy"
+                sizes={getImageSizes(choice.key)}
                 className={styles.viewImg}
               />
             </div>
           ))}
         </div>
 
-        <p className={styles.caption} aria-live="polite">
-          {activeChoice.caption}
-        </p>
-
-        <div className={styles.srOnly}>
-          {MESSY_SCREEN_CHOICES.map((choice) => (
-            <p key={choice.key}>
-              {choice.label}: {choice.caption}
-            </p>
-          ))}
+        <div className={styles.caption}>
+          <small className={styles.captionNote}>{MESSY_COPY.sampleNote}</small>
+          <p className={styles.captionText} aria-live="polite">
+            {activeChoice.caption}
+          </p>
         </div>
       </div>
     </section>
