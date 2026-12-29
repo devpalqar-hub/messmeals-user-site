@@ -165,10 +165,11 @@
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 600px) {
   .ctaBtn {
     font-size: 14px;
-    padding: 13px 17px;
+    padding: 13px 14px;
+    text-align: center;
   }
 }
 

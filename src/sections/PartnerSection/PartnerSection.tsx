@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import MessyTour from "../../components/messy/MessyTour";
+import { MESSY_COPY } from "../../data/messyAppData";
 import styles from "./PartnerSection.module.css";
 
 export default function PartnerSection() {
@@ -25,24 +26,17 @@ export default function PartnerSection() {
             </div>
 
             <h2>
-              One <em className={styles.highlight}>mess manager</em> for your daily
-              routine.
+              One <em className={styles.highlight}>mess manager</em> for your
+              daily routine.
             </h2>
 
-            <p>
-              Plan meals, track subscriptions and follow up on payments from
-              your phone. Try Messy free.
-            </p>
+            <p>{MESSY_COPY.home.body}</p>
           </>
         }
         footerSlot={
           <>
-            <Link
-              href="/mess-manager"
-              className={styles.ctaBtn}
-              aria-label="Explore the app — Messy mess manager"
-            >
-              <span>Explore the app</span>
+            <Link href="/mess-manager" className={styles.ctaBtn}>
+              <span>{MESSY_COPY.home.cta}</span>
               <ArrowRight aria-hidden="true" />
             </Link>
 
