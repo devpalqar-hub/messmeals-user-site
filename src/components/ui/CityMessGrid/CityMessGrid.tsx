@@ -5,6 +5,7 @@ import { MapPin, Utensils, Users, BadgeCheck } from "../SvgIcon/SvgIcon";
 import Link from "next/link";
 import { useState, useMemo } from "react";
 import type { MessListing } from "../../../types/mess";
+import { getCurrencyPrefix } from "../../../lib/currency";
 import { formatSubscribers } from "../../../utils/subscribers";
 import styles from "./CityMessGrid.module.css";
 
@@ -88,8 +89,11 @@ function MessCard({
             <strong>
               {mess.startingPlanPrice != null ? (
                 <>
-                  ₹{mess.startingPlanPrice}
-                  <span>/{mess.startingPlanType}</span>
+                  {getCurrencyPrefix(mess.currency)}
+                  {mess.startingPlanPrice}
+                  {mess.startingPlanType && (
+                    <span>/{mess.startingPlanType.toLowerCase()}</span>
+                  )}
                 </>
               ) : (
                 <span className={styles["mess-card-price-na"]}>

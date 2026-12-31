@@ -38,7 +38,8 @@ export type MessListing = {
   logo: string | null;
   coverImage: string | null;
   startingPlanPrice: number | null;
-  startingPlanType: string;
+  startingPlanType: string | null;
+  currency?: string | null;
   address: MessListingAddress;
   status: MessListingStatus;
   distanceKm: number | null;
@@ -105,6 +106,7 @@ export type MessDetails = {
   slug: string;
   messName: string;
   description: string;
+  currency?: string | null;
   logo: string | null;
   coverImage: string | null;
   gallery: MessImage[];
@@ -143,6 +145,7 @@ export type PlanDetail = {
     name: string;
     email: string;
     phone: string;
+    currency?: string | null;
   };
   Variation: PlanVariation[];
 };

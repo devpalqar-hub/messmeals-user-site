@@ -144,6 +144,7 @@ export interface MySubscriptionPlan {
   id: string;
   name: string;
   price: number;
+  currency?: string | null;
   description: string;
   isMonthlyPlan: boolean;
   isDailyPlan: boolean;
@@ -161,6 +162,7 @@ export interface MySubscriptionAddress {
 export interface MySubscription {
   id: string;
   messId: string;
+  currency?: string | null;
   start_date: string;
   end_date: string | null;
   selectedDays: ApiWeekday[] | null;

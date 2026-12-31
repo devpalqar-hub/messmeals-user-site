@@ -26,6 +26,11 @@ import type {
   NewMessPlan,
   PlanMenuEntry,
 } from "../../../../../../types/mess";
+import {
+  formatMoney,
+  getCurrencyLocale,
+  getCurrencyPrefix,
+} from "../../../../../../lib/currency";
 import { FOOD } from "../../foodImages";
 import MealIcon, { pickMealKind } from "../../MealIcon";
 import styles from "./warm.module.css";
@@ -102,10 +107,6 @@ function waLink(phone: string, messName: string): string {
     `Hi! I found ${messName} on MessMeals and I'd like to subscribe to your meal plan.`,
   );
   return `https://wa.me/${digits}?text=${msg}`;
-}
-
-function inr(value: string | number): string {
-  return `₹${Number(value).toLocaleString("en-IN")}`;
 }
 
 function joinList(xs: string[]): string {
@@ -353,13 +354,21 @@ function SectionHead({
 }
 
 /** Number that counts up the first time it scrolls into view. */
-function CountUp({ value, prefix = "" }: { value: number; prefix?: string }) {
+function CountUp({
+  value,
+  prefix = "",
+  locale = "en-IN",
+}: {
+  value: number;
+  prefix?: string;
+  locale?: string;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const mv = useMotionValue(0);
   const label = useTransform(
     mv,
-    (v) => `${prefix}${Math.round(v).toLocaleString("en-IN")}`,
+    (v) => `${prefix}${Math.round(v).toLocaleString(locale)}`,
   );
 
   useEffect(() => {
@@ -371,7 +380,7 @@ function CountUp({ value, prefix = "" }: { value: number; prefix?: string }) {
   return <motion.span ref={ref}>{label}</motion.span>;
 }
 
-type Stat = { label: string; value?: number; prefix?: string; text?: string };
+type Stat = { label: string; value?: number; prefix?: string; locale?: string; text?: string };
 
 /* ─── Navigation ───────────────────────────────────────────────────────────── */
 
@@ -520,7 +529,7 @@ function Hero({
               <div key={stat.label} className={styles.stat} data-i={i % 4}>
                 <dd>
                   {stat.value != null ? (
-                    <CountUp value={stat.value} prefix={stat.prefix} />
+                    <CountUp value={stat.value} prefix={stat.prefix} locale={stat.locale} />
                   ) : (
                     stat.text
                   )}
@@ -840,7 +849,7 @@ function PlanBlock({ mess, plan }: { mess: MessDetails; plan: NewMessPlan }) {
         <Reveal className={styles.planCard}>
           <span className={styles.priceSticker} aria-hidden>
             <small>just</small>
-            {inr(plan.price)}
+            {formatMoney(plan.price, mess.currency)}
           </span>
 
           {(plan.isDailyPlan || plan.isMonthlyPlan) && (
@@ -852,9 +861,9 @@ function PlanBlock({ mess, plan }: { mess: MessDetails; plan: NewMessPlan }) {
           <h3 className={styles.planName}>{plan.planName}</h3>
           {plan.description && <p className={styles.cardText}>{plan.description}</p>}
 
-          <p className={styles.price}>{inr(plan.price)}</p>
+          <p className={styles.price}>{formatMoney(plan.price, mess.currency)}</p>
           {showMin && (
-            <p className={styles.priceFrom}>starting from {inr(plan.minPrice)}</p>
+            <p className={styles.priceFrom}>starting from {formatMoney(plan.minPrice, mess.currency)}</p>
           )}
 
           {variations.length > 0 && (
@@ -1122,7 +1131,7 @@ function StickyBar({
         >
           <div className={styles.stickyInfo}>
             <span>{mess.messName}</span>
-            {plan && <strong>{multi ? "from " : ""}{inr(plan.price)}</strong>}
+            {plan && <strong>{multi ? "from " : ""}{formatMoney(plan.price, mess.currency)}</strong>}
           </div>
           <a
             href={waLink(mess.phone, mess.messName)}
@@ -1183,7 +1192,9 @@ export default function WarmTheme({ mess }: { mess: MessDetails }) {
   if (plan) {
     stats.push({
       label: plans.length > 1 ? "plans from" : "plan price",
-      value: Number((cheapest ?? plan).price), prefix: "₹",
+      value: Number((cheapest ?? plan).price),
+      prefix: getCurrencyPrefix(mess.currency),
+      locale: getCurrencyLocale(mess.currency),
     });
     if (meals.length > 0)
       stats.push({ label: "meals a day", value: meals.length });
@@ -1220,8 +1231,8 @@ export default function WarmTheme({ mess }: { mess: MessDetails }) {
       Number(plan.minPrice) > 0 && Number(plan.minPrice) < Number(plan.price);
     faqs.push({
       q: "How much does the meal plan cost?",
-      a: plans.length > 1 ? `We offer ${plans.length} plans: ${plans.map((p) => `${p.planName} at ${inr(p.price)}`).join("; ")}.` : `The ${plan.planName} is ${inr(plan.price)}${
-        hasMin ? `, with prices starting from ${inr(plan.minPrice)}` : ""
+      a: plans.length > 1 ? `We offer ${plans.length} plans: ${plans.map((p) => `${p.planName} at ${formatMoney(p.price, mess.currency)}`).join("; ")}.` : `The ${plan.planName} is ${formatMoney(plan.price, mess.currency)}${
+        hasMin ? `, with prices starting from ${formatMoney(plan.minPrice, mess.currency)}` : ""
       }.`,
     });
     if (servedDays.length > 0) {

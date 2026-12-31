@@ -3,9 +3,8 @@
 import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { MessDetails, NewMessPlan } from "../../../../types/mess";
+import { formatMoney } from "../../../../lib/currency";
 import styles from "./PlanScroller.module.css";
-
-const inr = (v: string | number) => `₹${Number(v).toLocaleString("en-IN")}`;
 
 function waLink(phone: string, messName: string) {
   const digits = phone.replace(/\D/g, "");
@@ -160,9 +159,9 @@ export default function PlanScroller({
                       )}
                     </div>
                     <div className={styles.rowSide}>
-                      <p className={styles.rowPrice}>{inr(p.price)}</p>
+                      <p className={styles.rowPrice}>{formatMoney(p.price, mess.currency)}</p>
                       {showMin && (
-                        <p className={styles.rowKind}>from {inr(p.minPrice)}</p>
+                        <p className={styles.rowKind}>from {formatMoney(p.minPrice, mess.currency)}</p>
                       )}
                       <a
                         href={waLink(mess.phone, mess.messName)}
