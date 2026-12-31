@@ -10,32 +10,13 @@ type Props = {
   onClose: () => void;
 };
 
-/* Kerala districts */
-const districts = [
-  "Thiruvananthapuram",
-  "Kollam",
-  "Pathanamthitta",
-  "Alappuzha",
-  "Kottayam",
-  "Idukki",
-  "Ernakulam",
-  "Thrissur",
-  "Palakkad",
-  "Malappuram",
-  "Kozhikode",
-  "Wayanad",
-  "Kannur",
-  "Kasaragod",
-];
-
 export default function ListMessModal({ isOpen, onClose }: Props) {
   const [form, setForm] = useState({
     ownerName: "",
     messName: "",
     email: "",
     phone: "",
-    district: "",
-    locality: "",
+    country: "",
     message: "",
   });
 
@@ -45,9 +26,7 @@ export default function ListMessModal({ isOpen, onClose }: Props) {
 
   /* handle input */
   const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -65,8 +44,7 @@ export default function ListMessModal({ isOpen, onClose }: Props) {
         phone: form.phone,
         message: form.message,
         messname: form.messName,
-        pincode: form.locality,
-        district: form.district,
+        country: form.country,
       };
 
       await submitEnquiry(payload);
@@ -78,8 +56,7 @@ export default function ListMessModal({ isOpen, onClose }: Props) {
         messName: "",
         email: "",
         phone: "",
-        district: "",
-        locality: "",
+        country: "",
         message: "",
       });
 
@@ -139,25 +116,13 @@ export default function ListMessModal({ isOpen, onClose }: Props) {
             required
           />
 
-          <select
-            name="district"
-            aria-label="District"
-            value={form.district}
+          <input
+            name="country"
+            aria-label="Country"
+            placeholder="Country"
+            value={form.country}
             onChange={handleChange}
             required
-          >
-            <option value="">Select District</option>
-            {districts.map((d) => (
-              <option key={d}>{d}</option>
-            ))}
-          </select>
-
-          <input
-            name="locality"
-            aria-label="Locality or Pincode"
-            placeholder="Locality - Pincode"
-            value={form.locality}
-            onChange={handleChange}
           />
 
           <textarea
