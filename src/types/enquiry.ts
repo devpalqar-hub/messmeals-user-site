@@ -4,8 +4,7 @@ export type EnquiryPayload = {
   phone: string;
   message: string;
   messname: string;
-  pincode: string;
-  district: string;
+  country: string;
 };
 
 export type EnquiryResponse = {
