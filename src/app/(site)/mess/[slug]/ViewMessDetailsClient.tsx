@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { getMessBySlug } from "../../../../services/messApi";
 import type { MessDetails, NewMessPlan } from "../../../../types/mess";
+import { getCurrencySymbol, isFlushCurrency } from "../../../../lib/currency";
 // Star intentionally omitted — new API does not return ratings
 import {
   Tag, Images, MessageCircle, X, ChevronLeft, ChevronRight, CalendarDays, Sun, Moon,
@@ -464,7 +465,12 @@ export default function ViewMessDetailsClient({
 
                   {/* Price */}
                   <div className={styles["plan-card-price"]}>
-                    <span className={styles["plan-card-currency"]}>₹</span>
+                    <span
+                      className={styles["plan-card-currency"]}
+                      style={!isFlushCurrency(mess.currency) ? { marginRight: 4 } : undefined}
+                    >
+                      {getCurrencySymbol(mess.currency)}
+                    </span>
                     <span className={styles["plan-card-amount"]}>{plan.price}</span>
                     <span className={styles["plan-card-period"]}>
                       /{plan.isMonthlyPlan ? "month" : "day"}
@@ -920,7 +926,7 @@ export default function ViewMessDetailsClient({
 
                     {/* Price */}
                     <div className={styles["plan-price"]}>
-                      <span className={styles.currency}>₹</span>
+                      <span className={styles.currency}>{getCurrencySymbol(mess.currency)}</span>
                       <span className={styles.amount}>{viewPlan.price}</span>
                       <span className={styles.period}>
                         /{viewPlan.isMonthlyPlan ? "month" : "day"}

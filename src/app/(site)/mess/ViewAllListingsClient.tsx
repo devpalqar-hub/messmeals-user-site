@@ -10,6 +10,7 @@ import { MapPin, Utensils, ShieldCheck, BadgeCheck, Store, Users, Salad, Feature
 import Link from "next/link";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import styles from "./ViewAllListingsClient.module.css";
+import { getCurrencyPrefix } from "../../../lib/currency";
 import { formatSubscribers } from "../../../utils/subscribers";
 
 const LIMIT = 6;
@@ -580,7 +581,7 @@ export default function ViewAllListingsClient({
                             <small>STARTING FROM</small>
                             <strong>
                               {mess.startingPlanPrice != null
-                                ? <>₹{mess.startingPlanPrice}<span>/{mess.startingPlanType.toLowerCase()}</span></>
+                                ? <>{getCurrencyPrefix(mess.currency)}{mess.startingPlanPrice}<span>/{(mess.startingPlanType || "month").toLowerCase()}</span></>
                                 : <span>Contact for price</span>
                               }
                             </strong>

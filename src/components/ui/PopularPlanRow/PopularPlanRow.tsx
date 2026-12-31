@@ -7,6 +7,7 @@ import { Flame, ArrowRight, Sun, Moon, Coffee, Salad, Sparkles, LucideArrowRight
 import { MapPin, Users, Utensils } from "../SvgIcon/SvgIcon";
 import { getPopularPlans } from "../../../services/popularPlansApi";
 import type { PopularPlan } from "../../../types/popularPlan";
+import { formatMoney } from "../../../lib/currency";
 import { formatSubscribers } from "../../../utils/subscribers";
 
 /* ---------------- IMAGE COMPONENT ---------------- */
@@ -53,13 +54,6 @@ function sortVariations<T extends { title: string }>(variations: T[]): T[] {
     };
     return getOrder(a.title) - getOrder(b.title);
   });
-}
-
-/* ---------------- PRICE FORMATTER ---------------- */
-function formatPrice(value: string): string {
-  const num = Number(value);
-  if (isNaN(num)) return value;
-  return num.toLocaleString("en-IN");
 }
 
 /* ---------------- COMPONENT ---------------- */
@@ -220,7 +214,7 @@ export default function PopularPlanRow({ initialData }: { initialData?: PopularP
                     <div>
                       <div className={styles["price-row"]}>
                         <span className={styles["current-price"]}>
-                          ₹{formatPrice(plan.price)}
+                          {formatMoney(plan.price, plan.mess.currency)}
                           <span className={styles.period}>{period}</span>
                         </span>
                       </div>

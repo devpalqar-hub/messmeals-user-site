@@ -10,6 +10,7 @@ import { getAddresses, createAddress } from "../../../../../services/addressServ
 import { useAuth } from "../../../../../context/AuthContext";
 import { useToast } from "../../../../../context/ToastContext";
 import type { PlanDetail } from "../../../../../types/mess";
+import { formatMoney, getCurrencySymbol } from "../../../../../lib/currency";
 import type { ScheduleType, ApiWeekday, ChoosePlanPayload, PlanPriceResponse } from "../../../../../types/booking";
 import type { Address, AddressPayload } from "../../../../../types/address";
 import styles from "./BookPlanClient.module.css";
@@ -281,7 +282,8 @@ export default function BookPlanClient() {
   }
 
   const backLabel = plan.mess?.name ? `Back to ${plan.mess.name}` : "Back";
-  const priceDisplay = `₹${Number(plan.price).toLocaleString("en-IN")}`;
+  const currency = plan.mess?.currency;
+  const priceDisplay = formatMoney(plan.price, currency);
   const selectedAddr = addresses.find((a) => a.id === selectedAddressId);
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -478,7 +480,7 @@ export default function BookPlanClient() {
                       {/* Right: price + days badge */}
                       <div className={styles["bp-pe-right"]}>
                         <span className={styles["bp-pe-price"]}>
-                          ₹{Number(priceData.price).toLocaleString("en-IN")}
+                          {formatMoney(priceData.price, currency)}
                         </span>
                         <span className={styles["bp-pe-badge"]}>
                           <CalendarDays size={12} />
@@ -638,7 +640,7 @@ export default function BookPlanClient() {
                   ...(priceData
                     ? [
                       { label: "Chargeable days", value: `${priceData.chargeableDays} day${priceData.chargeableDays !== 1 ? "s" : ""}` },
-                      { label: "Total price", value: `₹${Number(priceData.price).toLocaleString("en-IN")}` },
+                      { label: "Total price", value: formatMoney(priceData.price, currency) },
                     ]
                     : [{ label: "Price", value: `${priceDisplay} / ${plan.isMonthlyPlan ? "month" : "day"}` }]),
                   ...(selectedAddr
@@ -656,7 +658,7 @@ export default function BookPlanClient() {
                 <button className={styles["bp-razorpay-btn"]} onClick={handleSubmit} disabled={submitting}>
                   {submitting
                     ? <><Loader2 size={18} className={styles["bp-spin"]} /> Redirecting to payment…</>
-                    : <><span className={styles["bp-rzp-logo"]}>₹</span> Pay</>
+                    : <><span className={styles["bp-rzp-logo"]}>{getCurrencySymbol(currency)}</span> Pay</>
                   }
                 </button>
                 <p className={styles["bp-pay-note"]}>
@@ -705,7 +707,7 @@ export default function BookPlanClient() {
                 <strong><Loader2 size={13} className={styles["bp-spin"]} /> …</strong>
               ) : priceData ? (
                 <strong>
-                  ₹{Number(priceData.price).toLocaleString("en-IN")}
+                  {formatMoney(priceData.price, currency)}
                   <small> · {priceData.chargeableDays}d</small>
                 </strong>
               ) : (

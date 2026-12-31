@@ -10,6 +10,7 @@ import { // Star, // commented out — new API does not return ratings
 import { MapPin, ShieldCheck, Users } from "../SvgIcon/SvgIcon";
 import { getAllMess, type MessListFilters } from "../../../services/messApi";
 import type { MessListing } from "../../../types/mess";
+import { getCurrencyPrefix } from "../../../lib/currency";
 import { formatSubscribers } from "../../../utils/subscribers";
 
 export type RowBadgeType = "featured" | "verified" | "top-rated" | "affordable" | "popular" | "new";
@@ -193,7 +194,7 @@ export default function MessListingRow({
                       <small>STARTING FROM</small>
                       <strong>
                         {mess.startingPlanPrice != null
-                          ? <>₹{mess.startingPlanPrice}<span>/{mess.startingPlanType.toLowerCase()}</span></>
+                          ? <>{getCurrencyPrefix(mess.currency)}{mess.startingPlanPrice}<span>/{(mess.startingPlanType || "month").toLowerCase()}</span></>
                           : <span className={styles["price-na"]}>Contact for price</span>
                         }
                       </strong>

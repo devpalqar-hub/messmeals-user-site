@@ -8,6 +8,7 @@ export const MOCK_MESS: MessDetails = {
   id: "a88fed18-2bfa-4be9-ae79-974c5f093ccd",
   slug: "procafi-healthy-and-high-protein",
   messName: "Procafi healthy and high protein",
+  currency: "INR",
   description:
     "𝗦𝘁𝗮𝘆 ചുമ്മാ 𝗙𝗶𝘁. \n𝗣𝗿𝗲𝗺𝗶𝘂𝗺 𝗵𝗲𝗮𝗹𝘁𝗵𝘆 𝗺𝗲𝗮𝗹𝘀 𝗳𝗼𝗿 𝗯𝘂𝘀𝘆 𝗽𝗲𝗼𝗽𝗹𝗲 𝗶𝗻 𝗞𝗼𝗰𝗵𝗶.\n▪️ Healthy Grilled \n▪️ Protein Rice Bowl \n▪️ Protein Smoothies\n▪️Protein Rainbow Salads\n𝙁𝙧𝙚𝙚 𝙙𝙚𝙡𝙞𝙫𝙚𝙧𝙮 3 𝙠𝙢 𝙧𝙖𝙙𝙞𝙪𝙨 𝙖𝙧𝙤𝙪𝙣𝙙 𝙢𝙚. \n\nAll meals are healthy and No harmful ingredients, Cooked with olive oil. Also you can add your favourite foods. 500 calories less. Low fat, High  Protein & fibre.",
   logo: "https://dev-palqar-bucket.s3.ap-south-1.amazonaws.com/uploads/1791626722689-fa9e043dam6.jpg",

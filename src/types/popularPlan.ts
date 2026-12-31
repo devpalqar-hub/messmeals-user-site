@@ -17,6 +17,7 @@ export type PopularPlanMess = {
   name: string;
   slug: string;
   logo: string | null;
+  currency?: string | null;
   address: string;
   location: string;
   coverImage: string | null;

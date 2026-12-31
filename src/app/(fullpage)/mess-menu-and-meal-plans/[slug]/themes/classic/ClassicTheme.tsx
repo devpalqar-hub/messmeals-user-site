@@ -17,6 +17,7 @@ import type {
   NewMessPlan,
   PlanMenuEntry,
 } from "../../../../../../types/mess";
+import { formatMoney } from "../../../../../../lib/currency";
 import { FOOD, type FoodImage } from "../../foodImages";
 import styles from "./classic.module.css";
 import HeaderBrand from "../../HeaderBrand";
@@ -85,10 +86,6 @@ function waLink(phone: string, messName: string): string {
     `Hi! I found ${messName} on MessMeals and I'd like to subscribe to your meal plan.`,
   );
   return `https://wa.me/${digits}?text=${msg}`;
-}
-
-function inr(value: string | number): string {
-  return `₹${Number(value).toLocaleString("en-IN")}`;
 }
 
 function joinList(xs: string[]): string {
@@ -653,10 +650,10 @@ function PlanBlock({ mess, plan }: { mess: MessDetails; plan: NewMessPlan }) {
                 <p className={styles.planDesc}>{plan.description}</p>
               )}
               <Ornament />
-              <p className={styles.price}>{inr(plan.price)}</p>
+              <p className={styles.price}>{formatMoney(plan.price, mess.currency)}</p>
               {showMin && (
                 <p className={styles.priceFrom}>
-                  Starting from {inr(plan.minPrice)}
+                  Starting from {formatMoney(plan.minPrice, mess.currency)}
                 </p>
               )}
 
@@ -914,7 +911,7 @@ function StickyBar({
         >
           <div className={styles.stickyInfo}>
             <span>{mess.messName}</span>
-            {plan && <strong>{multi ? "from " : ""}{inr(plan.price)}</strong>}
+            {plan && <strong>{multi ? "from " : ""}{formatMoney(plan.price, mess.currency)}</strong>}
           </div>
           <a
             href={waLink(mess.phone, mess.messName)}
@@ -975,7 +972,7 @@ export default function ClassicTheme({ mess }: { mess: MessDetails }) {
   if (plan) {
     stats.push({
       label: plans.length > 1 ? "Plans from" : "Plan price",
-      value: inr((cheapest ?? plan).price),
+      value: formatMoney((cheapest ?? plan).price, mess.currency),
     });
     if (meals.length > 0)
       stats.push({ label: "Meals a day", value: String(meals.length) });
@@ -1012,8 +1009,8 @@ export default function ClassicTheme({ mess }: { mess: MessDetails }) {
       Number(plan.minPrice) > 0 && Number(plan.minPrice) < Number(plan.price);
     faqs.push({
       q: "How much does the meal plan cost?",
-      a: plans.length > 1 ? `We offer ${plans.length} plans: ${plans.map((p) => `${p.planName} at ${inr(p.price)}`).join("; ")}.` : `The ${plan.planName} is ${inr(plan.price)}${
-        hasMin ? `, with prices starting from ${inr(plan.minPrice)}` : ""
+      a: plans.length > 1 ? `We offer ${plans.length} plans: ${plans.map((p) => `${p.planName} at ${formatMoney(p.price, mess.currency)}`).join("; ")}.` : `The ${plan.planName} is ${formatMoney(plan.price, mess.currency)}${
+        hasMin ? `, with prices starting from ${formatMoney(plan.minPrice, mess.currency)}` : ""
       }.`,
     });
     if (servedDays.length > 0) {

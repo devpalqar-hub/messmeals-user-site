@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getMessBySlug } from "../../../../services/messApi";
 import type { MessDetails } from "../../../../types/mess";
+import { getCurrencyPrefix, normalizeCurrencyCode } from "../../../../lib/currency";
 import ViewMessDetailsClient from "./ViewMessDetailsClient";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -75,7 +76,9 @@ export default async function MessDetailsPage({ params }: Params) {
       });
     }
     
-    const priceRange = minPrice !== Infinity ? (minPrice === maxPrice ? `₹${minPrice}` : `₹${minPrice} - ₹${maxPrice}`) : "Contact for price";
+    const currencyCode = normalizeCurrencyCode(initialMess.currency);
+    const currencyPrefix = getCurrencyPrefix(initialMess.currency);
+    const priceRange = minPrice !== Infinity ? (minPrice === maxPrice ? `${currencyPrefix}${minPrice}` : `${currencyPrefix}${minPrice} - ${currencyPrefix}${maxPrice}`) : "Contact for price";
 
     const breadcrumbSchema = {
       "@context": "https://schema.org",
@@ -133,7 +136,7 @@ export default async function MessDetailsPage({ params }: Params) {
             "name": plan.planName
           },
           "price": plan.price,
-          "priceCurrency": "INR"
+          "priceCurrency": currencyCode
         }))
       } : undefined
     };

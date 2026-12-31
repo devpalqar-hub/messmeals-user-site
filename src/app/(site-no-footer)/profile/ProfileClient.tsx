@@ -13,6 +13,7 @@ import AddressModal from "./AddressModal";
 import ConfirmModal from "../../../components/ui/ConfirmModal/ConfirmModal";
 import { getMySubscriptions } from "../../../services/bookingService";
 import type { MySubscription } from "../../../types/booking";
+import { formatMoney } from "../../../lib/currency";
 import styles from "./ProfileClient.module.css";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -264,7 +265,7 @@ export default function ProfileClient() {
                           <div>
                             <h3 className={styles["sub-plan-name"]}>{sub.plan.name}</h3>
                             <span className={styles["sub-price"]}>
-                              ₹{Number(sub.discountedPrice).toLocaleString("en-IN")}
+                              {formatMoney(sub.discountedPrice, sub.currency ?? sub.plan.currency)}
                               <small> total</small>
                             </span>
                           </div>
@@ -308,7 +309,7 @@ export default function ProfileClient() {
                         {sub.address.name} · {sub.address.street}, {sub.address.townOrcity}
                       </span>
                       <span className={styles["sub-per-day"]}>
-                        ₹{Number(sub.plan.price).toLocaleString("en-IN")}/{sub.plan.isMonthlyPlan ? "month" : "day"}
+                        {formatMoney(sub.plan.price, sub.currency ?? sub.plan.currency)}/{sub.plan.isMonthlyPlan ? "month" : "day"}
                         <ChevronRight size={14} />
                       </span>
                     </div>
